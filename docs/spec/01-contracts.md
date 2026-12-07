@@ -462,11 +462,19 @@ class OpenPlace:       source_id, name: str; category, category_path, address: s
                        email, website_url, social_url: str | None
                        confidence: float | None (0..1)     # None when not stated, never 0
 class LeadSourceFilter: ALL, GOOGLE, OVERTURE
-class LeadBoardSort:    PRIORITY, REVIEWS, RATING
-class LeadBoardQuery:  source, text, category, has_phone, has_email, no_website, sort, offset, limit
+class LeadBoardSort:    PRIORITY, REVIEWS, RATING, DISTANCE   # DISTANCE needs a reference
+class LeadBoardQuery:  source, text, category, has_phone, has_email, has_website, no_website,
+                       sort, offset, limit
+                       areas: tuple[str, ...]      # up to 3 keys of dhaka_areas; any of them
+                       near_lat, near_lng: float | None   # together or not at all
                        min_confidence: float = 0   # hides known values below it, never unknown
+                       reference -> (lat, lng) | None     # near point, else first area centre
 class LeadBoardRow:    source, key, name, contact and listing fields, score | confidence,
                        has_own_site, also_in_overture, score_reasons
+                       distance_km: float | None  # from the query's reference
+class SearchIntent:    category, text, areas, has_website | has_phone | has_email: bool | None,
+                       near, sort, understood: tuple[Understood, ...], ignored
+                       # understand_search(line): one typed line, read by fixed rules, no I/O
 class LeadBoardPage:   rows, total, with_phone, with_email, no_website
 ```
 

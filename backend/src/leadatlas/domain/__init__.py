@@ -4,6 +4,7 @@ It imports nothing else from the project and performs no I/O.
 """
 
 from leadatlas.domain.category_search import CategoryGroup, understand_category
+from leadatlas.domain.dhaka_areas import AREAS, Area, area_by_key
 from leadatlas.domain.enums import (
     BlockKind,
     BreakerState,
@@ -162,6 +163,12 @@ from leadatlas.domain.ports import (
     WebsiteRepo,
     site_target,
 )
+from leadatlas.domain.search_intent import (
+    IntentPart,
+    SearchIntent,
+    Understood,
+    understand_search,
+)
 from leadatlas.domain.selection import (
     best_contact,
     ranked_contacts,
@@ -177,12 +184,14 @@ from leadatlas.domain.settings import (
 )
 
 __all__ = [
+    "AREAS",
     "BOARD_PAGE_MAX",
     "SITE_TARGET_PREFIX",
     "TARGET_GOOGLE_DETAIL",
     "TARGET_GOOGLE_SEARCH",
     "TARGET_NOMINATIM",
     "Address",
+    "Area",
     "BBox",
     "BBoxLocation",
     "BlockEvent",
@@ -251,6 +260,7 @@ __all__ = [
     "GridPlanner",
     "HealthRepo",
     "IntRange",
+    "IntentPart",
     "InvalidInput",
     "Job",
     "JobCounts",
@@ -313,6 +323,7 @@ __all__ = [
     "ScoreProfileRepo",
     "ScoreRepo",
     "Scorer",
+    "SearchIntent",
     "Settings",
     "SiteCrawler",
     "SocialPlatform",
@@ -323,6 +334,7 @@ __all__ = [
     "TechProfile",
     "TokenBucketSpec",
     "TruncationReason",
+    "Understood",
     "UpsertResult",
     "UserId",
     "UserRole",
@@ -332,8 +344,10 @@ __all__ = [
     "WebsiteProfile",
     "WebsiteRepo",
     "Weekday",
+    "area_by_key",
     "best_contact",
     "ranked_contacts",
     "site_target",
     "understand_category",
+    "understand_search",
 ]

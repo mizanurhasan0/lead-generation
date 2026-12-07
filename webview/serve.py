@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)  # Settings reads .env from the working directory
 
 from leadatlas.bootstrap import LeadBoard, open_lead_board  # noqa: E402
-from leadatlas.domain import LeadBoardQuery, Settings  # noqa: E402
+from leadatlas.domain import LeadBoardQuery, Settings, understand_search  # noqa: E402
 from leadatlas.export import write_board_csv  # noqa: E402
 
 ASSETS = {
@@ -36,6 +36,7 @@ HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 SCORE_EVERY_S = 30.0
 CSV_TIMEOUT_S = 600.0
 CSV_IN_MEMORY = 8 * 1024 * 1024
+ASK_MAX = 200
 
 
 class Backend:
@@ -76,6 +77,9 @@ class Handler(BaseHTTPRequestHandler):
             name, kind = ASSETS[url.path]
             self._send(Path(__file__).with_name(name).read_bytes(), kind)
             return
+        if url.path == "/understand":
+            self._understand(url.query)
+            return
         if url.path not in {"/data", "/categories", "/leads.csv"}:
             self.send_error(404)
             return
@@ -89,6 +93,14 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as exc:  # boundary: the page shows that the data could not be read
             self.log_error("%r", exc)
             self.send_error(500, "cannot read the leads; is the database running?")
+
+    def _understand(self, query: str) -> None:
+        """How one typed line reads as a search; pure text rules, no database."""
+        line = dict(parse_qsl(query)).get("q", "")
+        if len(line) > ASK_MAX:
+            self.send_error(400, "search too long")
+            return
+        self._send(understand_search(line).model_dump_json().encode(), "application/json")
 
     def _api(self, path: str, query: LeadBoardQuery) -> None:
         backend = self.backend

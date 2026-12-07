@@ -15,24 +15,25 @@
     <form id="filters" role="search">
       <div class="search">
         <label>
-          <span>Kind of business</span>
-          <input name="category" maxlength="120" autocomplete="off" list="categories"
-            placeholder="restaurant, software firm, ফার্মেসি">
-        </label>
-        <label>
-          <span>Area or business name</span>
-          <input name="text" maxlength="120" autocomplete="off" placeholder="gulshan, mirpur 11">
+          <span>Describe the leads you want, in English, Bangla or Banglish</span>
+          <input name="q" maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search"
+            placeholder="nearest software firm in Gulshan without website">
         </label>
         <button type="submit">Search</button>
       </div>
-      <datalist id="categories"></datalist>
-      <div class="picks" id="picks" aria-label="Popular searches"></div>
+      <div class="reading" id="reading" aria-live="polite"></div>
+      <div class="examples" id="examples" aria-label="Example searches"><span>Try:</span></div>
+      <div class="picks" id="picks" aria-label="Popular kinds of business"></div>
       <div class="options">
         <label class="toggle"><input type="checkbox" name="has_phone"><span>Has phone</span></label>
         <label class="toggle"><input type="checkbox" name="has_email"><span>Has email</span></label>
-        <label class="toggle"><input type="checkbox" name="no_website"><span>No website</span></label>
         <label class="toggle" title="Hides Overture records rated below 70% confidence. Records without a rating stay.">
           <input type="checkbox" name="reliable"><span>Trusted records only</span></label>
+        <select name="website" aria-label="Website">
+          <option value="any">Website: any</option>
+          <option value="no">No website</option>
+          <option value="yes">Has a website</option>
+        </select>
         <select name="source" aria-label="Data source">
           <option value="all">Google and Overture</option>
           <option value="google">Google Maps only</option>
@@ -40,6 +41,7 @@
         </select>
         <select name="sort" aria-label="Order">
           <option value="priority">Best prospects first</option>
+          <option value="distance">Nearest first</option>
           <option value="reviews">Most reviews first</option>
           <option value="rating">Highest rating first</option>
         </select>

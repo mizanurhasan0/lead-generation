@@ -20,6 +20,9 @@ base types from `leadatlas.domain.base`.
 | `ids.py` | `NewType` ids (`BusinessId`, `JobId`, `ExportId`, ...) |
 | `selection.py` | `ranked_contacts`, `best_contact`: the one definition of "best contact" |
 | `category_search.py` | `understand_category`: which kinds of business typed words mean (English and Bangla) |
+| `search_intent.py` | `understand_search`: one typed line (English, Bangla, Banglish, typos) as kind, areas, contact wishes and order |
+| `dhaka_areas.py` | `AREAS`, `area_by_key`: Dhaka areas, their spellings, and centres measured from the data |
+| `typed_text.py` | `normal`, `words`, `closest`: one spelling for typed text, and typo correction |
 | `base.py` | `DomainModel` and constrained types (`UtcDatetime`, `CountryCode`, `JsonValue`, ...) |
 
 ## Rules

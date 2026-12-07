@@ -174,3 +174,17 @@ def understand_category(phrase: str) -> tuple[CategoryGroup, ...]:
         :_MAX_ALTERNATIVES
     ]
     return tuple(group for part in parts if (group := _group(part)) is not None)
+
+
+KIND_WORDS: Final = frozenset(_VOCABULARY) | _FILLER | frozenset(_TYPO_TARGETS)
+"""Every word this module gives a meaning to, so another reader does not take it for its own."""
+
+
+def knows_kind(phrase: str) -> bool:
+    """Whether ``phrase`` names a listed kind of business, misspelt or not."""
+    return any(group.any_of for group in understand_category(phrase))
+
+
+def spell_kind(phrase: str) -> str:
+    """``phrase`` as understood, misspellings corrected: "sofware firm" is "software firm"."""
+    return " ".join(_corrected(word) for word in _words(phrase))

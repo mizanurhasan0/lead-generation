@@ -5,10 +5,12 @@ wholesale on every import, and losing the source must not touch collected leads.
 """
 
 from enum import StrEnum
+from typing import Self
 
-from pydantic import Field
+from pydantic import Field, field_validator, model_validator
 
 from leadatlas.domain.base import DomainModel, NonEmptyStr
+from leadatlas.domain.dhaka_areas import area_by_key
 from leadatlas.domain.models.contact import PhoneNumber
 from leadatlas.domain.models.geo import GeoPoint
 
@@ -42,11 +44,15 @@ class LeadSourceFilter(StrEnum):
 
 
 class LeadBoardSort(StrEnum):
-    """Board order. ``PRIORITY`` puts mobile numbers without a website first."""
+    """Board order. ``PRIORITY`` puts mobile numbers without a website first.
+
+    ``DISTANCE`` is from ``LeadBoardQuery.reference``; without one it is ``PRIORITY``.
+    """
 
     PRIORITY = "priority"
     REVIEWS = "reviews"
     RATING = "rating"
+    DISTANCE = "distance"
 
 
 class LeadBoardQuery(DomainModel):
@@ -58,9 +64,15 @@ class LeadBoardQuery(DomainModel):
         default=None, max_length=120, description="what the person typed; see category_search"
     )
     only: str | None = Field(default=None, max_length=120, description="one exact category")
+    areas: tuple[str, ...] = Field(
+        default=(), max_length=3, description="keys of dhaka_areas; a lead in any of them"
+    )
     has_phone: bool = False
     has_email: bool = False
+    has_website: bool = False
     no_website: bool = False
+    near_lat: float | None = Field(default=None, ge=-90.0, le=90.0, allow_inf_nan=False)
+    near_lng: float | None = Field(default=None, ge=-180.0, le=180.0, allow_inf_nan=False)
     min_confidence: float = Field(
         default=0.0,
         ge=0.0,
@@ -70,6 +82,41 @@ class LeadBoardQuery(DomainModel):
     sort: LeadBoardSort = LeadBoardSort.PRIORITY
     offset: int = Field(default=0, ge=0)
     limit: int = Field(default=50, ge=1, le=BOARD_PAGE_MAX)
+
+    @field_validator("areas", mode="before")
+    @classmethod
+    def _split_areas(cls, value: object) -> object:
+        """A link carries the keys as one comma-separated value."""
+        if isinstance(value, str):
+            return tuple(key.strip() for key in value.split(",") if key.strip())
+        return value
+
+    @field_validator("areas")
+    @classmethod
+    def _known_areas(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+        unknown = [key for key in value if area_by_key(key) is None]
+        if unknown:
+            msg = f"unknown area: {', '.join(unknown)}"
+            raise ValueError(msg)
+        return tuple(dict.fromkeys(value))
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        if (self.near_lat is None) != (self.near_lng is None):
+            msg = "near_lat and near_lng go together"
+            raise ValueError(msg)
+        if self.has_website and self.no_website:
+            msg = "has_website and no_website exclude each other"
+            raise ValueError(msg)
+        return self
+
+    @property
+    def reference(self) -> tuple[float, float] | None:
+        """Where distances are measured from: the given point, else the first area's centre."""
+        if self.near_lat is not None and self.near_lng is not None:
+            return self.near_lat, self.near_lng
+        first = area_by_key(self.areas[0]) if self.areas else None
+        return (first.lat, first.lng) if first else None
 
 
 class LeadBoardRow(DomainModel):
@@ -94,6 +141,7 @@ class LeadBoardRow(DomainModel):
     confidence: float | None = None
     also_in_overture: bool = False
     score_reasons: tuple[str, ...] = ()
+    distance_km: float | None = Field(default=None, description="from the query's reference")
 
 
 class CategoryCount(DomainModel):
