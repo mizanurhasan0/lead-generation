@@ -1,0 +1,262 @@
+{
+ "raw_count": 5,
+ "warnings": [
+  "raw_count:5"
+ ],
+ "fallback_hits": {},
+ "places": [
+  {
+   "ids": {
+    "place_id": "ChIJEVA3HKe1RIYRDycALoxYCk4",
+    "cid": "5623404443815913231",
+    "data_id": "0x8644b5a71c375011:0x4e0a588c2e00270f"
+   },
+   "name": "Holy Grounds",
+   "primary_category": "Coffee shop",
+   "categories": [
+    "Coffee shop"
+   ],
+   "address": {
+    "full": "301 E 8th St #213, Austin, TX 78701, United States",
+    "street": "301 E 8th St #213",
+    "city": "Austin",
+    "postal_code": "78701",
+    "region": "Texas",
+    "country_code": "US"
+   },
+   "location": {
+    "lat": 30.268531099999997,
+    "lng": -97.73945909999999
+   },
+   "phone_raw": "+1 512-610-3500",
+   "website_url": null,
+   "rating": 4.5,
+   "review_count": 40,
+   "price_level": null,
+   "hours": null,
+   "status_text": null,
+   "plus_code": null,
+   "timezone": "America/Chicago",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJEVA3HKe1RIYRDycALoxYCk4",
+   "reservation_url": null,
+   "order_url": null,
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLeOXqWGcdx1hlb_lIoqghpTyVtc4EL1w6GWGJDggNuUQnWXA_D_F7Pc3P-WR0XniGsdg0SaH_SI623G-T7TvSB59GMFQh3mT2gl-MJp7dLEZBFC6qm3ol5McE9bLDmjY7glqyA=w163-h92-k-no",
+   "attributes": {
+    "Accessibility": [
+     "Wheelchair-accessible entrance",
+     "Wheelchair-accessible seating",
+     "Wheelchair-accessible toilet"
+    ]
+   },
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJr2DUpRy1RIYR_2wVAkeVmq8",
+    "cid": "12653590235261005055",
+    "data_id": "0x8644b51ca5d460af:0xaf9a954702156cff"
+   },
+   "name": "Cafe 508",
+   "primary_category": "Coffee shop",
+   "categories": [
+    "Coffee shop"
+   ],
+   "address": {
+    "full": "508 E 8th St, Austin, TX 78701, United States",
+    "street": "508 E 8th St",
+    "city": "Austin",
+    "postal_code": "78701",
+    "region": "Texas",
+    "country_code": "US"
+   },
+   "location": {
+    "lat": 30.268611999999997,
+    "lng": -97.73659909999999
+   },
+   "phone_raw": null,
+   "website_url": "http://www.pelonstexmex.com/",
+   "rating": 4.3,
+   "review_count": 36,
+   "price_level": null,
+   "hours": null,
+   "status_text": null,
+   "plus_code": null,
+   "timezone": "America/Chicago",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJr2DUpRy1RIYR_2wVAkeVmq8",
+   "reservation_url": null,
+   "order_url": null,
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLegaxs-oQQllh3KeFhrECSkLKOMCh1Nv5ehEU2TkimX8r3h55C0y6pUoRVM4kjh1DPFYYUAQNnSwHXGuuhWxu5qhbpPytMzXV8ZgUI24rZDQwz-q7lBWdR9SdhazmFZvnEGt6Dx=w138-h92-k-no",
+   "attributes": {
+    "Accessibility": [
+     "Wheelchair-accessible car park",
+     "Wheelchair-accessible entrance",
+     "Wheelchair-accessible seating",
+     "Wheelchair-accessible toilet"
+    ]
+   },
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJfRArluO0RIYRjZvXTXpJK80",
+    "cid": "14783990991414598541",
+    "data_id": "0x8644b4e3962b107d:0xcd2b497a4dd79b8d"
+   },
+   "name": "La Pâtisserie",
+   "primary_category": "Coffee shop",
+   "categories": [
+    "Coffee shop",
+    "Cake shop",
+    "Bakery",
+    "Cookie shop",
+    "Gift shop",
+    "Patisserie",
+    "Tea house",
+    "Wine bar"
+   ],
+   "address": {
+    "full": "602 W Annie St, Austin, TX 78704, United States",
+    "street": "602 W Annie St",
+    "city": "Austin",
+    "postal_code": "78704",
+    "region": "Texas",
+    "country_code": "US"
+   },
+   "location": {
+    "lat": 30.247777799999998,
+    "lng": -97.7561111
+   },
+   "phone_raw": "+1 737-231-0285",
+   "website_url": "http://lpaustin.com/",
+   "rating": 4.4,
+   "review_count": 511,
+   "price_level": null,
+   "hours": null,
+   "status_text": null,
+   "plus_code": null,
+   "timezone": "America/Chicago",
+   "description": "Homey bakeshop specializing in croissants, macarons & other traditional French sweets.",
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJfRArluO0RIYRjZvXTXpJK80",
+   "reservation_url": null,
+   "order_url": null,
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLd5Z-A71Vgqa2YJHJfWyV-fvOcyNRm_pi5NAOOFOyzWbX4fbPFNfU8iKibSD1k0TX4zKK8tySXVxk81BLMS6WBiCuH2hr54D5tY_6FOmsfD4lTogljI_BRYw1cFi0O7rH9qvt9_YA=w122-h92-k-no",
+   "attributes": {
+    "Accessibility": [
+     "Wheelchair-accessible car park",
+     "Wheelchair-accessible entrance",
+     "Wheelchair-accessible toilet"
+    ]
+   },
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJD9q7TUpZwokRyOrdlWuxnf4",
+    "cid": "18347015532611234504",
+    "data_id": "0x89c2594a4dbbda0f:0xfe9db16b95ddeac8"
+   },
+   "name": "Gopuff Kitchen",
+   "primary_category": "Coffee shop",
+   "categories": [
+    "Coffee shop",
+    "Cafe",
+    "Coffee store",
+    "Convenience store",
+    "Ice cream shop",
+    "Pastry shop",
+    "Pizza delivery",
+    "Pizza restaurant",
+    "Pizza takeaway",
+    "Tea house"
+   ],
+   "address": {
+    "full": "706 N Lamar Blvd, Austin, TX 78703, United States",
+    "street": "706 N Lamar Blvd",
+    "city": "Austin",
+    "postal_code": "78703",
+    "region": "Texas",
+    "country_code": "US"
+   },
+   "location": {
+    "lat": 30.2734728,
+    "lng": -97.7534726
+   },
+   "phone_raw": null,
+   "website_url": "https://gopuff.com/go?shortlink=24ecca15&pid=MarketDev_Austin393_Postcards&c=MarketDev_Austin393_Postcards&gpat=UdtYr",
+   "rating": 4.4,
+   "review_count": 98,
+   "price_level": null,
+   "hours": null,
+   "status_text": null,
+   "plus_code": null,
+   "timezone": "America/Chicago",
+   "description": "Coffee & tea are ordered through a mobile app & picked up at this hip cafe with seasonal drinks.",
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJD9q7TUpZwokRyOrdlWuxnf4",
+   "reservation_url": null,
+   "order_url": null,
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcp54MOUsqgW1JCPxp3abO56ZFAuPNJEiIy-Q6jDKz13gBPJ7GY3c3vOC-xuGTpuIS9KoGn0Vt0RkTC4TTJTDT4d6jEkC31H0EOAw5tg_M9KWlxLOnfT2m4rFEW5MLNPWCADv31tA=w122-h92-k-no",
+   "attributes": {
+    "Accessibility": [
+     "Wheelchair-accessible car park",
+     "Wheelchair-accessible entrance",
+     "Wheelchair-accessible seating",
+     "Wheelchair-accessible toilet"
+    ]
+   },
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJ2eZnrx21RIYRIFRjADK9LVA",
+    "cid": "5777481919438738464",
+    "data_id": "0x8644b51daf67e6d9:0x502dbd3200635420"
+   },
+   "name": "Queen and King Cafe",
+   "primary_category": "Coffee shop",
+   "categories": [
+    "Coffee shop",
+    "Snack bar"
+   ],
+   "address": {
+    "full": "2718 Guadalupe St, Austin, TX 78705, United States",
+    "street": "2718 Guadalupe St",
+    "city": "Austin",
+    "postal_code": "78705",
+    "region": "Texas",
+    "country_code": "US"
+   },
+   "location": {
+    "lat": 30.2929444,
+    "lng": -97.7418294
+   },
+   "phone_raw": "+1 512-298-7140",
+   "website_url": null,
+   "rating": 1.0,
+   "review_count": 1,
+   "price_level": null,
+   "hours": null,
+   "status_text": null,
+   "plus_code": null,
+   "timezone": "America/Chicago",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJ2eZnrx21RIYRIFRjADK9LVA",
+   "reservation_url": null,
+   "order_url": null,
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcWSTsiKaMdHYphOQOR7Vwl-aH-8WFFclvL7ijWCUOKwmoKGLdAs5jitaJzqNGYlzR_j1vMtEXNgR2RbA9zSCc48zHQFKcQMOMKU5bc36i7isAxkd_zT0rui9sDdEfljXu6awac=w80-h106-k-no",
+   "attributes": {},
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  }
+ ]
+}

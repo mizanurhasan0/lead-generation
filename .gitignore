@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Virtual environments and uv
+.venv/
+venv/
+.uv-cache/
+
+# Tool caches
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.import_linter_cache/
+
+# Coverage
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Node
+node_modules/
+.next/
+.pnpm-store/
+npm-debug.log*
+pnpm-debug.log*
+
+# Environment files and local overrides
+.env
+.env.*
+!.env.example
+*.local
+
+# Application output
+exports/
+/data/
+/backend/data/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+
+# agent worktrees
+.claude/worktrees/

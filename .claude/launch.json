@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lead-view",
+      "runtimeExecutable": "/Users/pylot/Downloads/leadatlas/backend/.venv/bin/python",
+      "runtimeArgs": [
+        "/private/tmp/claude-501/s/126070065772/scratchpad/webview_8766.py"
+      ],
+      "port": 8765,
+      "autoPort": false
+    }
+  ]
+}

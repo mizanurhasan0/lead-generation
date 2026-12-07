@@ -1,0 +1,16 @@
+{
+ "capture_date": "2026-11-27",
+ "query": "coffee shop",
+ "center": {
+  "lat": 30.2672,
+  "lng": -97.7431
+ },
+ "zoom": 14,
+ "hl": "en",
+ "gl": "bd (server-chosen from client IP)",
+ "source_type": "scroll-time XHR GET /search?tbm=map (pb 8i20), headed Chrome",
+ "record_layout": "root[64][i][1]",
+ "record_count": 5,
+ "bytes": 48091,
+ "trimmed": "kept prefix and outer structure; kept first <=5 business records (ads dropped); nulled owner data (57, 157), account-like ids (181.6, 227.0.6), review data (142, 175), photo-post metadata (37 reduced to 37.0.0.6.0, 72 nulled), profile/contributor URLs; session ids replaced by EI_<sha8>/VED_REDACTED; no cookies were ever captured"
+}

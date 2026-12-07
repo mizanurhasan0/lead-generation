@@ -1,0 +1,239 @@
+{
+ "limits": {
+  "nav": 14,
+  "http": 40
+ },
+ "nav_count": 4,
+ "http_count": 25,
+ "blocked": null,
+ "events": [
+  {
+   "t": "2026-11-27T11:32:27",
+   "kind": "nav",
+   "n": 1,
+   "script": "s2",
+   "path": "/maps/search/coffee%20shop/@30.2672,-97.7431,14z"
+  },
+  {
+   "t": "2026-11-27T11:34:31",
+   "kind": "nav",
+   "n": 2,
+   "script": "s2",
+   "path": "/maps/search/restaurant/@23.7806,90.4074,14z"
+  },
+  {
+   "t": "2026-11-27T11:36:45",
+   "kind": "http",
+   "n": 1,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_p1_off0"
+  },
+  {
+   "t": "2026-11-27T11:36:53",
+   "kind": "http",
+   "n": 2,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_p2_off20"
+  },
+  {
+   "t": "2026-11-27T11:36:57",
+   "kind": "http",
+   "n": 3,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_p3_off40"
+  },
+  {
+   "t": "2026-11-27T11:37:03",
+   "kind": "http",
+   "n": 4,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_bare_headers_off0"
+  },
+  {
+   "t": "2026-11-27T11:37:07",
+   "kind": "http",
+   "n": 5,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_minimal_pb_off0"
+  },
+  {
+   "t": "2026-11-27T11:37:12",
+   "kind": "http",
+   "n": 6,
+   "script": "s1",
+   "path": "/search",
+   "note": "D_p1_off0"
+  },
+  {
+   "t": "2026-11-27T11:37:15",
+   "kind": "http",
+   "n": 7,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_off100"
+  },
+  {
+   "t": "2026-11-27T11:37:19",
+   "kind": "http",
+   "n": 8,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_off120"
+  },
+  {
+   "t": "2026-11-27T11:37:22",
+   "kind": "http",
+   "n": 9,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_off200"
+  },
+  {
+   "t": "2026-11-27T11:37:26",
+   "kind": "http",
+   "n": 10,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_size40_off0"
+  },
+  {
+   "t": "2026-11-27T11:37:31",
+   "kind": "http",
+   "n": 11,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_zoom16_off0"
+  },
+  {
+   "t": "2026-11-27T11:37:35",
+   "kind": "http",
+   "n": 12,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_no_gl_off0"
+  },
+  {
+   "t": "2026-11-27T11:37:52",
+   "kind": "http",
+   "n": 13,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_off140"
+  },
+  {
+   "t": "2026-11-27T11:37:56",
+   "kind": "http",
+   "n": 14,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_off160"
+  },
+  {
+   "t": "2026-11-27T11:38:02",
+   "kind": "http",
+   "n": 15,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_off180"
+  },
+  {
+   "t": "2026-11-27T11:38:08",
+   "kind": "http",
+   "n": 16,
+   "script": "s1",
+   "path": "/search",
+   "note": "D_off100"
+  },
+  {
+   "t": "2026-11-27T11:38:14",
+   "kind": "http",
+   "n": 17,
+   "script": "s1",
+   "path": "/search",
+   "note": "D_off120"
+  },
+  {
+   "t": "2026-11-27T11:38:19",
+   "kind": "http",
+   "n": 18,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_ua_only_off0"
+  },
+  {
+   "t": "2026-11-27T11:38:25",
+   "kind": "http",
+   "n": 19,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_keep_4_7_8_10_24"
+  },
+  {
+   "t": "2026-11-27T11:38:46",
+   "kind": "http",
+   "n": 20,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_keep_core_plus_12to37"
+  },
+  {
+   "t": "2026-11-27T11:38:51",
+   "kind": "http",
+   "n": 21,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_keep_core_plus_42to77"
+  },
+  {
+   "t": "2026-11-27T11:38:59",
+   "kind": "http",
+   "n": 22,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_keep_core_plus_12"
+  },
+  {
+   "t": "2026-11-27T11:39:07",
+   "kind": "http",
+   "n": 23,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_keep_core_12_30_34_37"
+  },
+  {
+   "t": "2026-11-27T11:39:15",
+   "kind": "http",
+   "n": 24,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_keep_core_12_37"
+  },
+  {
+   "t": "2026-11-27T11:39:23",
+   "kind": "http",
+   "n": 25,
+   "script": "s1",
+   "path": "/search",
+   "note": "A_keep_core_12_34"
+  },
+  {
+   "t": "2026-11-27T12:53:06",
+   "kind": "nav",
+   "n": 3,
+   "script": "s3",
+   "path": "/maps/search/coffee%20shop/@30.2672,-97.7431,14z"
+  },
+  {
+   "t": "2026-11-27T12:53:17",
+   "kind": "nav",
+   "n": 4,
+   "script": "s3",
+   "path": "/maps/search/coffee%20shop/@30.2672,-97.7431,14z"
+  }
+ ]
+}

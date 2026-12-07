@@ -1,0 +1,40 @@
+# Social platform registrable domains (hosts column of 04-enrich.md section 6.3). The platform
+# parser itself (URL acceptance, canonical form) belongs to enrich.extract; the crawler only needs
+# to recognise these hosts (4.2 social redirect, 11.4 SOCIAL_ONLY).
+linkedin.com
+facebook.com
+fb.com
+instagram.com
+instagr.am
+x.com
+twitter.com
+youtube.com
+tiktok.com
+pinterest.com
+pinterest.de
+pinterest.fr
+pinterest.es
+pinterest.it
+pinterest.pt
+pinterest.ch
+pinterest.at
+pinterest.se
+pinterest.dk
+pinterest.ie
+pinterest.ca
+pinterest.jp
+pinterest.ph
+pinterest.nz
+pinterest.cl
+pinterest.co.uk
+pinterest.com.au
+pinterest.com.mx
+pinterest.co.kr
+wa.me
+whatsapp.com
+t.me
+telegram.me
+telegram.dog
+threads.net
+threads.com
+github.com

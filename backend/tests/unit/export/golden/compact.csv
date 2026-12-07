@@ -1,0 +1,7 @@
+﻿"Name","Category","Phone","Phone Type","Email","Email Verified","Email Flags","Website","Website Kind","Address","City","Country","Rating","Reviews","Score","Facebook","Instagram","LinkedIn","WhatsApp","Google Maps URL","Place ID"
+"ঢাকা ডেন্টাল কেয়ার","Dental clinic","=""+8801712345678""","mobile","info@dhakadental.com.bd","true","own_domain; role; mx_ok; on_contact_page","https://dhakadental.com.bd/","site","House 12, Road 5, Dhanmondi, Dhaka 1205","Dhaka","BD",4.8,1287,87,"https://www.facebook.com/dhakadental","https://www.instagram.com/dhakadental",,"https://wa.me/8801712345678","https://www.google.com/maps/place/?q=place_id:ChIJ0T2NLikpdTERKxE8d61aX_E","ChIJ0T2NLikpdTERKxE8d61aX_E"
+"Zahnarztpraxis Müller & Söhne","Zahnarzt","=""+497111234567""","fixed_line","praxis@zahnarzt-mueller.de",,"own_domain",,"site","Königstraße 1, 70173 Stuttgart","Stuttgart","DE",4,0,,,,,,,"ChIJgermanExample123"
+"'=HYPERLINK(""http://x"",""y"")","'+SUM(1)",,,,,,,"none","'@SUM(A1)","'cmd|' /C calc'!A0",,0,,,,,,,,"ChIJinjection"
+"Unknown Shop",,,,,,,,"none",,,,,,,,,,,,
+"Wrong Site Bakery",,,,,,,"https://parked.example/","site",,,,,,,,,,,,"ChIJmismatch"
+"Bar Na me end",,,,,,,"https://www.facebook.com/somebar","social_only",,,,3.2,12,,,,,,,"ChIJsocial"

@@ -1,0 +1,9 @@
+# Compliance inboxes (04-enrich.md 6.1), a subset of role_locals.txt; ranked down.
+# Hand-written starter list; one entry per line, '#' starts a comment.
+legal
+privacy
+dpo
+gdpr
+compliance
+security
+webmaster

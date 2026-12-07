@@ -1,0 +1,359 @@
+{
+ "raw_count": 5,
+ "warnings": [
+  "raw_count:5"
+ ],
+ "fallback_hits": {},
+ "places": [
+  {
+   "ids": {
+    "place_id": "ChIJA-4Q6J-1RIYRt-q3EnNB8dc",
+    "cid": "15560290150032861879",
+    "data_id": "0x8644b59fe810ee03:0xd7f1417312b7eab7"
+   },
+   "name": "Idlewild Coffee",
+   "primary_category": "Coffee shop",
+   "categories": [
+    "Coffee shop"
+   ],
+   "address": {
+    "full": "1628 E Cesar Chavez St, Austin, TX 78702, United States",
+    "street": "1628 E Cesar Chavez St",
+    "city": "Austin",
+    "postal_code": "78702",
+    "region": "Texas",
+    "country_code": "US"
+   },
+   "location": {
+    "lat": 30.2583755,
+    "lng": -97.7275398
+   },
+   "phone_raw": null,
+   "website_url": "https://www.idlewildcoffee.com/",
+   "rating": 5.0,
+   "review_count": 49,
+   "price_level": null,
+   "hours": {
+    "thursday": [
+     "Closed"
+    ],
+    "friday": [
+     "Closed"
+    ],
+    "saturday": [
+     "8 AM–1 PM"
+    ],
+    "sunday": [
+     "8 AM–1 PM"
+    ],
+    "monday": [
+     "8 AM–1 PM"
+    ],
+    "tuesday": [
+     "8 AM–1 PM"
+    ],
+    "wednesday": [
+     "8 AM–1 PM"
+    ]
+   },
+   "status_text": "Closed · Opens 8 AM Sat",
+   "plus_code": null,
+   "timezone": "America/Chicago",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJA-4Q6J-1RIYRt-q3EnNB8dc",
+   "reservation_url": null,
+   "order_url": "https://www.postmates.com/store/idlewild-coffee/G_eHvRokW8Cc6XH3hX1VAQ?diningMode=PICKUP&utm_campaign=CM2508147-search-free-nonbrand-google-pas_e_all_acq_Global&utm_medium=search-free-nonbrand&utm_source=google-pas&rwg_token=ALcMQYaDv6u-VyjQNi-CpVAq1XZ-Wr-swpE__koCb1Dmf2ewR_NWNhBbCWhTY9lBTBhlvA1OZSGqhPhJl6Z81xKzpxHhlUIlm7yLX6bYEyMKrnZhMypebx4%3D",
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLeWkC0lFZFOCOWJ6u3KScYoOC36RL_0EDDpO5Y4AmRfdhpHAYaQmfHBqbmxp9JzOmqr_i3U1rf-IhYAx8V-DVvAoepBZ6CQb5BsfwnZJ1cSTE7v5mbKLyuC8D4kH1ykceg6OThu8Sfv-9wR=w80-h106-k-no",
+   "attributes": {
+    "Accessibility": [
+     "Wheelchair-accessible car park",
+     "Wheelchair-accessible entrance"
+    ]
+   },
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJOzVa9gSLj4ARFQqljssXWUI",
+    "cid": "4780878642469472789",
+    "data_id": "0x808f8b04f65a353b:0x425917cb8ea50a15"
+   },
+   "name": "Afuga Coffee",
+   "primary_category": "Coffee shop",
+   "categories": [
+    "Coffee shop",
+    "Caterer",
+    "Coffee stand",
+    "Gift basket store",
+    "Mobile caterer"
+   ],
+   "address": {
+    "full": "31 Navasota St Unit 100, Austin, TX 78702, United States",
+    "street": "31 Navasota St Unit 100",
+    "city": "Austin",
+    "postal_code": "78702",
+    "region": "Texas",
+    "country_code": "US"
+   },
+   "location": {
+    "lat": 30.2529632,
+    "lng": -97.73239389999999
+   },
+   "phone_raw": "+1 512-640-1640",
+   "website_url": "https://afugacoffee.com/",
+   "rating": 4.7,
+   "review_count": 789,
+   "price_level": null,
+   "hours": {
+    "thursday": [
+     "7 AM–4 PM"
+    ],
+    "friday": [
+     "7 AM–7 PM"
+    ],
+    "saturday": [
+     "7 AM–7 PM"
+    ],
+    "sunday": [
+     "7 AM–7 PM"
+    ],
+    "monday": [
+     "7 AM–7 PM"
+    ],
+    "tuesday": [
+     "7 AM–7 PM"
+    ],
+    "wednesday": [
+     "7 AM–7 PM"
+    ]
+   },
+   "status_text": "Closed · Opens 7 AM Fri",
+   "plus_code": null,
+   "timezone": "America/Chicago",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJOzVa9gSLj4ARFQqljssXWUI",
+   "reservation_url": null,
+   "order_url": null,
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcbQu4IysQzuFZFRXJy3v8tQhxpnd0TAw4OhV5jA0G2inrnmA-XPAkDa7k-E_97O82Ls_iFIN-inEh5_zW52utSQO_b7zkjVtj7WJY-gcS4M2hsPtN8V-gbKlYdbasKVgZDSAQ=w122-h92-k-no",
+   "attributes": {
+    "Accessibility": [
+     "Wheelchair-accessible car park",
+     "Wheelchair-accessible entrance",
+     "Wheelchair-accessible seating",
+     "Wheelchair-accessible toilet"
+    ]
+   },
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJEfvN8qW1RIYRzQ-e-Diz4Z0",
+    "cid": "11376571190985232333",
+    "data_id": "0x8644b5a5f2cdfb11:0x9de1b338f89e0fcd"
+   },
+   "name": "Clubroom Coffee + Cocktails",
+   "primary_category": "Coffee shop",
+   "categories": [
+    "Coffee shop"
+   ],
+   "address": {
+    "full": "610 Guadalupe St, Austin, TX 78701, United States",
+    "street": "610 Guadalupe St",
+    "city": "Austin",
+    "postal_code": "78701",
+    "region": "Texas",
+    "country_code": "US"
+   },
+   "location": {
+    "lat": 30.269835299999997,
+    "lng": -97.7462611
+   },
+   "phone_raw": "+1 512-300-0455",
+   "website_url": "https://www.clubroomatx.com/",
+   "rating": 5.0,
+   "review_count": 26,
+   "price_level": null,
+   "hours": {
+    "thursday": [
+     "Closed"
+    ],
+    "friday": [
+     "8 AM–3 PM"
+    ],
+    "saturday": [
+     "8 AM–3 PM"
+    ],
+    "sunday": [
+     "Closed"
+    ],
+    "monday": [
+     "8 AM–3 PM"
+    ],
+    "tuesday": [
+     "8 AM–3 PM"
+    ],
+    "wednesday": [
+     "8 AM–3 PM"
+    ]
+   },
+   "status_text": "Closed · Opens 8 AM Fri",
+   "plus_code": null,
+   "timezone": "America/Chicago",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJEfvN8qW1RIYRzQ-e-Diz4Z0",
+   "reservation_url": null,
+   "order_url": null,
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcTrs8Uq_j_GFbGZ7-re8RtZe9CVFtrFOTggDWLpEfGZhdbQdPcHIYBhkJG37nAAKdNL0S_4qr4M7UQgPQn1u1k9DzkYXvcJQobhV-G1zONrza1cL_lgv-jSp5VUq7xdQaj-PlE0aWmqWY=w80-h106-k-no",
+   "attributes": {
+    "Accessibility": [
+     "Wheelchair-accessible car park",
+     "Wheelchair-accessible entrance"
+    ]
+   },
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJHaKo_Ne1RIYRVe0vtF_aNMs",
+    "cid": "14642568393068113237",
+    "data_id": "0x8644b5d7fca8a21d:0xcb34da5fb42fed55"
+   },
+   "name": "Noble Joe Coffee Co.",
+   "primary_category": "Coffee shop",
+   "categories": [
+    "Coffee shop"
+   ],
+   "address": {
+    "full": "Southshore Eatery Food Truck Park, 1620 E Riverside Dr, Austin, TX 78741, United States",
+    "street": "Southshore Eatery Food Truck Park, 1620 E Riverside Dr",
+    "city": "Austin",
+    "postal_code": "78741",
+    "region": "Texas",
+    "country_code": "US"
+   },
+   "location": {
+    "lat": 30.245268799999998,
+    "lng": -97.72896109999999
+   },
+   "phone_raw": null,
+   "website_url": "https://www.noblejoe.co/",
+   "rating": 4.8,
+   "review_count": 425,
+   "price_level": null,
+   "hours": {
+    "thursday": [
+     "7 AM–2 PM"
+    ],
+    "friday": [
+     "7 AM–2 PM"
+    ],
+    "saturday": [
+     "8 AM–2 PM"
+    ],
+    "sunday": [
+     "8 AM–2 PM"
+    ],
+    "monday": [
+     "7 AM–2 PM"
+    ],
+    "tuesday": [
+     "7 AM–2 PM"
+    ],
+    "wednesday": [
+     "7 AM–2 PM"
+    ]
+   },
+   "status_text": "Closed · Opens 7 AM Fri",
+   "plus_code": null,
+   "timezone": "America/Chicago",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJHaKo_Ne1RIYRVe0vtF_aNMs",
+   "reservation_url": null,
+   "order_url": null,
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLc0WzXf837RDCjCM238BaqfkQfRvXR7kLNJkWO30MvSuBMil1fIu5y0yEJW6ht_jLrdnCSS68r-KGzk5hx7w8IaRPtQYiofq1da0Zrn-K_JsqzQsX92Y7tPTiOQi_G9qPSkRoGhXkC7zB0=w80-h106-k-no",
+   "attributes": {
+    "Accessibility": [
+     "Wheelchair-accessible seating"
+    ]
+   },
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJCdXHd2G1RIYRvSFgygz_ceg",
+    "cid": "16749448919567573437",
+    "data_id": "0x8644b56177c7d509:0xe871ff0cca6021bd"
+   },
+   "name": "Fleet Coffee",
+   "primary_category": "Coffee shop",
+   "categories": [
+    "Coffee shop"
+   ],
+   "address": {
+    "full": "2806 Manor Rd, Austin, TX 78722, United States",
+    "street": "2806 Manor Rd",
+    "city": "Austin",
+    "postal_code": "78722",
+    "region": "Texas",
+    "country_code": "US"
+   },
+   "location": {
+    "lat": 30.2857088,
+    "lng": -97.7115283
+   },
+   "phone_raw": "+1 512-212-7174",
+   "website_url": "http://fleetcoffee.com/",
+   "rating": 4.7,
+   "review_count": 112,
+   "price_level": null,
+   "hours": {
+    "thursday": [
+     "Closed"
+    ],
+    "friday": [
+     "7 AM–3 PM"
+    ],
+    "saturday": [
+     "7 AM–3 PM"
+    ],
+    "sunday": [
+     "7 AM–3 PM"
+    ],
+    "monday": [
+     "7 AM–3 PM"
+    ],
+    "tuesday": [
+     "7 AM–3 PM"
+    ],
+    "wednesday": [
+     "7 AM–3 PM"
+    ]
+   },
+   "status_text": "Closed · Opens 7 AM Fri",
+   "plus_code": null,
+   "timezone": "America/Chicago",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJCdXHd2G1RIYRvSFgygz_ceg",
+   "reservation_url": null,
+   "order_url": "https://order.toasttab.com/online/fleet-coffee-manor-road?diningOption=takeout&rwg_token=ALcMQYaOjRt46hifbbVgjfH00P1_mkXDg6ZAXMHSwGwHP8aWfTw1oLdP9JVXEt8ybq96SkuXumRa2H2_YQMKL7W_sytkO1DDkBLc46vYGDtPWvZ5duNjiEo%3D",
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLfGSMW8k6PYp1Px-Bj74GC-lxaQ_QDSC_CyM4TTTlgCTMYyd88PS-iBg4I4IsdOlpdFG5GHdX6-la7ZxaEdjJv6m-d8ObL97rKwd4b9YjrGTMn3FVt-HaPZee4rKQseutEu-nw=w80-h106-k-no",
+   "attributes": {
+    "Accessibility": [
+     "Wheelchair-accessible entrance",
+     "Wheelchair-accessible toilet"
+    ]
+   },
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  }
+ ]
+}

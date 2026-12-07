@@ -1,0 +1,338 @@
+{
+ "raw_count": 5,
+ "warnings": [
+  "raw_count:5"
+ ],
+ "fallback_hits": {},
+ "places": [
+  {
+   "ids": {
+    "place_id": "ChIJaUObm0LHVTcRKSVUsPI3CbE",
+    "cid": "12756788934983558441",
+    "data_id": "0x3755c7429b9b4369:0xb10937f2b0542529"
+   },
+   "name": "Chef's Table - Gulshan 2",
+   "primary_category": "Restaurant",
+   "categories": [
+    "Restaurant",
+    "Food court"
+   ],
+   "address": {
+    "full": "Gulshan Centre Point, Dhaka 1212",
+    "street": "Gulshan Centre Point",
+    "city": "Dhaka",
+    "postal_code": "1212",
+    "region": null,
+    "country_code": "BD"
+   },
+   "location": {
+    "lat": 23.795730799999998,
+    "lng": 90.41494809999999
+   },
+   "phone_raw": "01918-643663",
+   "website_url": "https://m.facebook.com/chefstablebd/",
+   "rating": 4.5,
+   "review_count": 10368,
+   "price_level": null,
+   "hours": {
+    "friday": [
+     "11 AM–11 PM"
+    ],
+    "saturday": [
+     "11 AM–11 PM"
+    ],
+    "sunday": [
+     "11 AM–11 PM"
+    ],
+    "monday": [
+     "11 AM–11 PM"
+    ],
+    "tuesday": [
+     "11 AM–11 PM"
+    ],
+    "wednesday": [
+     "11 AM–11 PM"
+    ],
+    "thursday": [
+     "11 AM–11 PM"
+    ]
+   },
+   "status_text": "Open · Closes 11 PM",
+   "plus_code": null,
+   "timezone": "Asia/Dhaka",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJaUObm0LHVTcRKSVUsPI3CbE",
+   "reservation_url": null,
+   "order_url": "https://foodpanda.com.bd/restaurant/t3s3/crisp-chefs-table-gulshan?utm_source=google&utm_medium=organic&utm_campaign=google_reserve_place_order_action",
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLefspbpy-1bBg_KWmI3vzjl1V4ub_r12K2S7IezWY0FpszAFMMcudS9JnJ7uVAQuPcJwzi3s0wt1x08SR9ixa9mwmLRC87fhukFJ8WvuJiACrmV_6bvJt8n506vXy08tZ2a62N8Jw=w156-h92-k-no",
+   "attributes": {
+    "Accessibility": [
+     "Wheelchair-accessible car park",
+     "Wheelchair-accessible entrance",
+     "Wheelchair-accessible seating",
+     "Wheelchair-accessible toilet"
+    ]
+   },
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJ267Bs3HHVTcREQMf56N2PzY",
+    "cid": "3908973447910195985",
+    "data_id": "0x3755c771b3c1aedb:0x363f76a3e71f0311"
+   },
+   "name": "Hungry People's",
+   "primary_category": "French restaurant",
+   "categories": [
+    "French restaurant"
+   ],
+   "address": {
+    "full": "QCMJ+3HJ, Dhaka 1212",
+    "street": "QCMJ+3HJ",
+    "city": "Dhaka",
+    "postal_code": "1212",
+    "region": null,
+    "country_code": "BD"
+   },
+   "location": {
+    "lat": 23.7827008,
+    "lng": 90.4313988
+   },
+   "phone_raw": "01677-351396",
+   "website_url": "https://hungry2peoples.blogspot.com/",
+   "rating": 4.7,
+   "review_count": 7,
+   "price_level": null,
+   "hours": {
+    "friday": [
+     "Open 24 hours"
+    ],
+    "saturday": [
+     "Open 24 hours"
+    ],
+    "sunday": [
+     "Open 24 hours"
+    ],
+    "monday": [
+     "Open 24 hours"
+    ],
+    "tuesday": [
+     "Open 24 hours"
+    ],
+    "wednesday": [
+     "Open 24 hours"
+    ],
+    "thursday": [
+     "Open 24 hours"
+    ]
+   },
+   "status_text": "Open 24 hours",
+   "plus_code": "QCMJ+3HJ",
+   "timezone": "Asia/Dhaka",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJ267Bs3HHVTcREQMf56N2PzY",
+   "reservation_url": null,
+   "order_url": null,
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdxHhBV-CEbjpa68B4dbRvtgPIQnI2w9MjdETrt4UIIq0Jx9zpNZFbR9HCdEOHUkC-DPOZnamB6P2UxiHXAXzNUS-F73bO-ATalup8n1FPSkK5b6QE1xvhIiaUBWgyuS3P4kIcP=w80-h142-k-no",
+   "attributes": {},
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJRdaGA5bHVTcRtMTBrYnCnFc",
+    "cid": "6313134674248058036",
+    "data_id": "0x3755c7960386d645:0x579cc289adc1c4b4"
+   },
+   "name": "Sushi Express Dhaka",
+   "primary_category": "Restaurant",
+   "categories": [
+    "Restaurant"
+   ],
+   "address": {
+    "full": "Kha, 55/A Bashtola Road, Dhaka 1212",
+    "street": "Kha, 55/A Bashtola Road",
+    "city": "Dhaka",
+    "postal_code": "1212",
+    "region": null,
+    "country_code": "BD"
+   },
+   "location": {
+    "lat": 23.794384299999997,
+    "lng": 90.4231513
+   },
+   "phone_raw": "01756-905102",
+   "website_url": null,
+   "rating": 4.7,
+   "review_count": 16,
+   "price_level": null,
+   "hours": {
+    "friday": [
+     "Open 24 hours"
+    ],
+    "saturday": [
+     "Open 24 hours"
+    ],
+    "sunday": [
+     "Open 24 hours"
+    ],
+    "monday": [
+     "Open 24 hours"
+    ],
+    "tuesday": [
+     "Open 24 hours"
+    ],
+    "wednesday": [
+     "Open 24 hours"
+    ],
+    "thursday": [
+     "Open 24 hours"
+    ]
+   },
+   "status_text": "Open 24 hours",
+   "plus_code": null,
+   "timezone": "Asia/Dhaka",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJRdaGA5bHVTcRtMTBrYnCnFc",
+   "reservation_url": null,
+   "order_url": "https://foodpanda.com.bd/restaurant/lawo/sushi-express-dhaka?utm_source=google&utm_medium=organic&utm_campaign=google_reserve_place_order_action",
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLf_NjgFJs70Z69KHUIbVULQB7XhvzntBMvLv5L6CJiGOPvs4xb-d_L6p8giiDYrMZxLxg_QohzBqDhb5uwpmKHd69fuQ1b1rlBoJatUblYwvGQxhXfVMJubzzyyYMs20tRSZAxdyA=w163-h92-k-no",
+   "attributes": {},
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJDUZ_dAC5VTcR6YaRFXPi6o8",
+    "cid": "10370350075884963561",
+    "data_id": "0x3755b900747f460d:0x8feae273159186e9"
+   },
+   "name": "Party Palace Chinese Restaurant & Party Center",
+   "primary_category": "Chinese restaurant",
+   "categories": [
+    "Chinese restaurant",
+    "Banquet hall"
+   ],
+   "address": {
+    "full": "Behetarin, Holding No. 264/6/Gha, C-D Extension, Avenue 3/A, Titash Rd, Dhaka 1219",
+    "street": "Behetarin, Holding No. 264/6/Gha, C-D Extension, Avenue 3/A, Titash Rd",
+    "city": "Dhaka",
+    "postal_code": "1219",
+    "region": null,
+    "country_code": "BD"
+   },
+   "location": {
+    "lat": 23.758098,
+    "lng": 90.4280122
+   },
+   "phone_raw": "01325-117799",
+   "website_url": "http://www.facebook.com/partypalace.vibe",
+   "rating": 4.7,
+   "review_count": 57,
+   "price_level": null,
+   "hours": {
+    "friday": [
+     "11 AM–11 PM"
+    ],
+    "saturday": [
+     "11 AM–11 PM"
+    ],
+    "sunday": [
+     "11 AM–11 PM"
+    ],
+    "monday": [
+     "11 AM–11 PM"
+    ],
+    "tuesday": [
+     "11 AM–11 PM"
+    ],
+    "wednesday": [
+     "11 AM–11 PM"
+    ],
+    "thursday": [
+     "11 AM–11 PM"
+    ]
+   },
+   "status_text": "Open · Closes 11 PM",
+   "plus_code": null,
+   "timezone": "Asia/Dhaka",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJDUZ_dAC5VTcR6YaRFXPi6o8",
+   "reservation_url": null,
+   "order_url": "https://www.foodpanda.com.bd/food-ordering?c=bd&s=s&vc=h6sx&adj_t=1naixy2v_1nsybtos&adj_campaign=google_reserve_place_order_action_CH-SEO_&adj_redirect=https%3A%2F%2Ffoodpanda.com.bd%2Frestaurant%2Fh6sx%2Fparty-palace-chinese-restaurant-and-party-center%3Futm_campaign%3Dgoogle_reserve_place_order_action_CH-SEO_",
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLeV3z_1JWmBJK02N5JlKAvSugI2Diak2d0fElEh6lfak_UbKjg9TQiLw6C468Lht3e7X_ZIDNydK8neGUrdL_Pgk6082tuLoV9BOUuiaJJRLa1Sm2UueT1y0TAb8qKC1l1rbPjwXbhq512P=w163-h92-k-no",
+   "attributes": {},
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJc_q4LgDHVTcRxD0aPv4ywl8",
+    "cid": "6900133646630010308",
+    "data_id": "0x3755c7002eb8fa73:0x5fc232fe3e1a3dc4"
+   },
+   "name": "Shu Xiang Yuan Chinese Restaurant",
+   "primary_category": "Chinese restaurant",
+   "categories": [
+    "Chinese restaurant"
+   ],
+   "address": {
+    "full": "Level 10, Hamid Tower, Dhaka 1212",
+    "street": "Level 10, Hamid Tower",
+    "city": "Dhaka",
+    "postal_code": null,
+    "region": null,
+    "country_code": "BD"
+   },
+   "location": {
+    "lat": 23.7951387,
+    "lng": 90.4145971
+   },
+   "phone_raw": "01911-326737",
+   "website_url": null,
+   "rating": 4.8,
+   "review_count": 6,
+   "price_level": null,
+   "hours": {
+    "friday": [
+     "10 AM–11 PM"
+    ],
+    "saturday": [
+     "10 AM–11 PM"
+    ],
+    "sunday": [
+     "10 AM–11 PM"
+    ],
+    "monday": [
+     "10 AM–11 PM"
+    ],
+    "tuesday": [
+     "10 AM–11 PM"
+    ],
+    "wednesday": [
+     "10 AM–11 PM"
+    ],
+    "thursday": [
+     "10 AM–11 PM"
+    ]
+   },
+   "status_text": "Open · Closes 11 PM",
+   "plus_code": null,
+   "timezone": "Asia/Dhaka",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJc_q4LgDHVTcRxD0aPv4ywl8",
+   "reservation_url": null,
+   "order_url": null,
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcbZ_1W6O1k0QTx5RHY8KfX_qpf4bf81_CNBqJZSAGBAA1scUO1fyd0dpxjargjVVHZLylY0U9yY0-Kv7YA-n1nNGeIW0sLfvPOYAxPDolyzYxIeoBtyH5-HmO1Wd5FvNLsDhzyI41BChon=w122-h92-k-no",
+   "attributes": {},
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  }
+ ]
+}

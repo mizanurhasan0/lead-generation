@@ -1,0 +1,139 @@
+"""Reads the combined lead board (Google leads and open-data places), paged in SQL.
+
+The merge rule and the SQL are in ``lead_board_sql``.
+"""
+
+import json
+from collections.abc import AsyncIterator, Mapping, Sequence
+from typing import Final
+
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncConnection
+
+from leadatlas.domain import (
+    GeoPoint,
+    LeadBoardPage,
+    LeadBoardQuery,
+    LeadBoardRow,
+    LeadBoardSort,
+    LeadSourceFilter,
+)
+from leadatlas.storage.db import Database
+from leadatlas.storage.lead_board_sql import BOARD
+
+STREAM_BATCH: Final = 500
+
+_ORDER: Final[Mapping[LeadBoardSort, str]] = {
+    LeadBoardSort.PRIORITY: (
+        "(NOT has_own_site AND phone_type IS NOT DISTINCT FROM 'mobile') DESC, "
+        "(source = 'google') DESC, score DESC NULLS LAST, review_count DESC NULLS LAST, "
+        "(email IS NOT NULL) DESC, confidence DESC NULLS LAST"
+    ),
+    LeadBoardSort.REVIEWS: "review_count DESC NULLS LAST, confidence DESC NULLS LAST",
+    LeadBoardSort.RATING: "rating DESC NULLS LAST, review_count DESC NULLS LAST",
+}
+
+
+def _like(value: str) -> str:
+    escaped = value.strip().lower().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
+
+
+def _where(query: LeadBoardQuery) -> tuple[str, dict[str, object]]:
+    clauses = ["(source = 'google' OR confidence IS NULL OR confidence >= :min_confidence)"]
+    params: dict[str, object] = {"min_confidence": query.min_confidence}
+    if query.source is not LeadSourceFilter.ALL:
+        clauses.append("source = :source")
+        params["source"] = query.source.value
+    if query.text and query.text.strip():
+        clauses.append("search_text LIKE :text")
+        params["text"] = _like(query.text)
+    if query.category and query.category.strip():
+        clauses.append("category_text LIKE :category")
+        params["category"] = _like(query.category)
+    flags = (
+        (query.has_phone, "phone IS NOT NULL"),
+        (query.has_email, "email IS NOT NULL"),
+        (query.no_website, "NOT has_own_site"),
+    )
+    clauses += [clause for wanted, clause in flags if wanted]
+    return " AND ".join(clauses), params
+
+
+def _row(row: Mapping[str, object]) -> LeadBoardRow:
+    hidden = {"lat", "lng", "category_text", "search_text", "score_parts"}
+    values = {k: v for k, v in row.items() if k not in hidden}
+    parts = row["score_parts"]
+    if isinstance(parts, str):
+        parts = json.loads(parts)
+    if isinstance(parts, list):
+        values["score_reasons"] = tuple(f"{p['points']:+d}  {p['reason']}" for p in parts)
+    if row["lat"] is not None:
+        values["location"] = GeoPoint.model_validate({"lat": row["lat"], "lng": row["lng"]})
+    return LeadBoardRow.model_validate(values)
+
+
+class PgLeadBoard:
+    """Read side of the board. ``profile`` is the score shown for Google leads."""
+
+    def __init__(self, db: Database, profile: str) -> None:
+        self._db = db
+        self._profile = profile
+
+    async def page(self, query: LeadBoardQuery) -> LeadBoardPage:
+        """One page of leads and the counts over every match."""
+        where, params = _where(query)
+        params["profile"] = self._profile
+        counts_sql = text(
+            f"{BOARD} SELECT count(*), count(phone), count(email), "  # noqa: S608
+            f"count(*) FILTER (WHERE NOT has_own_site) FROM board WHERE {where}"
+        )
+
+        async def work(conn: AsyncConnection) -> LeadBoardPage:
+            total, phones, emails, no_site = (await conn.execute(counts_sql, params)).one()
+            rows = await self._rows(conn, query, query.limit, query.offset)
+            return LeadBoardPage(
+                rows=rows, total=total, with_phone=phones, with_email=emails, no_website=no_site
+            )
+
+        return await self._db.run(work, isolation="REPEATABLE READ", read_only=True)
+
+    async def stream(
+        self, query: LeadBoardQuery, batch: int = STREAM_BATCH
+    ) -> AsyncIterator[Sequence[LeadBoardRow]]:
+        """Every match, in board order and in batches, from one snapshot; paging is ignored."""
+        where, params = _where(query)
+        params["profile"] = self._profile
+        sql = text(
+            f"{BOARD} SELECT * FROM board WHERE {where} "  # noqa: S608 - constants only
+            f"ORDER BY {_ORDER[query.sort]}, name, key"
+        )
+        async with self._db.snapshot() as conn:
+            result = await conn.stream(sql, params)
+            async for part in result.mappings().partitions(batch):
+                yield tuple(_row(dict(r)) for r in part)
+
+    async def categories(self, limit: int = 300) -> tuple[str, ...]:
+        """The most common categories of both sources, for suggestions."""
+        sql = text(
+            "SELECT category FROM (SELECT lower(primary_category) AS category FROM business "
+            "UNION ALL SELECT category FROM open_place) c WHERE category IS NOT NULL "
+            "GROUP BY category ORDER BY count(*) DESC, category LIMIT :limit"
+        )
+
+        async def work(conn: AsyncConnection) -> tuple[str, ...]:
+            return tuple((await conn.execute(sql, {"limit": limit})).scalars())
+
+        return await self._db.run(work, read_only=True)
+
+    async def _rows(
+        self, conn: AsyncConnection, query: LeadBoardQuery, limit: int, offset: int
+    ) -> tuple[LeadBoardRow, ...]:
+        where, params = _where(query)
+        params |= {"profile": self._profile, "limit": limit, "offset": offset}
+        sql = text(
+            f"{BOARD} SELECT * FROM board WHERE {where} "  # noqa: S608 - constants only
+            f"ORDER BY {_ORDER[query.sort]}, name, key LIMIT :limit OFFSET :offset"
+        )
+        result = await conn.execute(sql, params)
+        return tuple(_row(dict(r)) for r in result.mappings())

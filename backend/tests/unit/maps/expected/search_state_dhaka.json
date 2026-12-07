@@ -1,0 +1,335 @@
+{
+ "raw_count": 5,
+ "warnings": [
+  "raw_count:5"
+ ],
+ "fallback_hits": {},
+ "places": [
+  {
+   "ids": {
+    "place_id": "ChIJ_91NJojBVTcRvvO1xZRWFug",
+    "cid": "16723649463259100094",
+    "data_id": "0x3755c188264dddff:0xe8165694c5b5f3be"
+   },
+   "name": "Saffron Multicuisine Restaurant",
+   "primary_category": "Restaurant",
+   "categories": [
+    "Restaurant"
+   ],
+   "address": {
+    "full": "3rd Floor, Tahmid Square, Plot no-13, main road-01, 10 Dhaka-1216, Dhaka 1216",
+    "street": "3rd Floor, Tahmid Square, Plot no-13, main road-01, 10 Dhaka-1216",
+    "city": "Dhaka",
+    "postal_code": "1216",
+    "region": null,
+    "country_code": "BD"
+   },
+   "location": {
+    "lat": 23.8067544,
+    "lng": 90.37149
+   },
+   "phone_raw": "01343-831878",
+   "website_url": "https://saffronrestaurant.net/",
+   "rating": 4.5,
+   "review_count": 36,
+   "price_level": null,
+   "hours": {
+    "friday": [
+     "11 AM–11:30 PM"
+    ],
+    "saturday": [
+     "11 AM–11:30 PM"
+    ],
+    "sunday": [
+     "11 AM–11:30 PM"
+    ],
+    "monday": [
+     "11 AM–11:30 PM"
+    ],
+    "tuesday": [
+     "11 AM–11:30 PM"
+    ],
+    "wednesday": [
+     "11 AM–11:30 PM"
+    ],
+    "thursday": [
+     "11 AM–11:30 PM"
+    ]
+   },
+   "status_text": "Open · Closes 11:30 PM",
+   "plus_code": null,
+   "timezone": "Asia/Dhaka",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJ_91NJojBVTcRvvO1xZRWFug",
+   "reservation_url": "https://www.facebook.com/saffronrestaurantbd",
+   "order_url": "https://www.foodpanda.com.bd/food-ordering?c=bd&s=s&vc=ia5m&adj_t=1naixy2v_1nsybtos&adj_campaign=google_reserve_place_order_action_CH-SEO_&adj_redirect=https%3A%2F%2Ffoodpanda.com.bd%2Frestaurant%2Fia5m%2Fsaffron-multicuisine-restaurant-ia5m%3Futm_campaign%3Dgoogle_reserve_place_order_action_CH-SEO_",
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLcFtmXdyBCha9Hx96GUS10Bf2DggIRVLOowYuNHMqMQrsoCFEM3cf5li0GlwWGkxUXG8RfSIoaT79QQeaMEhfmfFRynQPzvHHDiRyemT7W3z_hDPfNUGytoNeUNcM4gTE3qDvX2mB0mhLM=w80-h142-k-no",
+   "attributes": {},
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJefBpBLrHVTcRqWbE3jpM48Y",
+    "cid": "14331382254952277673",
+    "data_id": "0x3755c7ba0469f079:0xc6e34c3adec466a9"
+   },
+   "name": "New Food Kitchen",
+   "primary_category": "Restaurant",
+   "categories": [
+    "Restaurant"
+   ],
+   "address": {
+    "full": "Bashundhara Bitumin Gate, 100 feet Madani Ave, Dhaka 1212",
+    "street": "Bashundhara Bitumin Gate, 100 feet Madani Ave",
+    "city": "Dhaka",
+    "postal_code": "1212",
+    "region": null,
+    "country_code": "BD"
+   },
+   "location": {
+    "lat": 23.7985529,
+    "lng": 90.43022309999999
+   },
+   "phone_raw": "01714-275735",
+   "website_url": null,
+   "rating": 4.7,
+   "review_count": 3,
+   "price_level": null,
+   "hours": {
+    "friday": [
+     "6:30 AM–11:30 PM"
+    ],
+    "saturday": [
+     "6:30 AM–11:30 PM"
+    ],
+    "sunday": [
+     "6:30 AM–11:30 PM"
+    ],
+    "monday": [
+     "6:30 AM–11:30 PM"
+    ],
+    "tuesday": [
+     "6:30 AM–11:30 PM"
+    ],
+    "wednesday": [
+     "6:30 AM–11:30 PM"
+    ],
+    "thursday": [
+     "6:30 AM–11:30 PM"
+    ]
+   },
+   "status_text": "Open · Closes 11:30 PM",
+   "plus_code": null,
+   "timezone": "Asia/Dhaka",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJefBpBLrHVTcRqWbE3jpM48Y",
+   "reservation_url": null,
+   "order_url": "https://foodpanda.com.bd/restaurant/kphl/food-kitchen-restaurant?utm_source=google&utm_medium=organic&utm_campaign=google_reserve_place_order_action",
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLf8NigzDeizSUwXytyTNm1vQRUn6G6tGqORJBpch9Ivd4C9e1uGekleGMx2YvNQf4KxwA3pZDw8PxZEot2QmpJB6dSDKWqZnPbcgyNpquxHePVBb1PraGfsE6tDxcO86ZroMjbzwbKptP3B=w122-h92-k-no",
+   "attributes": {},
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJg9gSSwDHVTcR7bJ_aU1acDM",
+    "cid": "3706561781854876397",
+    "data_id": "0x3755c7004b12d883:0x33705a4d697fb2ed"
+   },
+   "name": "Food Platter Restaurant",
+   "primary_category": "Restaurant",
+   "categories": [
+    "Restaurant"
+   ],
+   "address": {
+    "full": "Kha-1/6, Road- 106, lake side, 1212",
+    "street": "Kha-1/6, Road- 106, lake side",
+    "city": "Dhaka",
+    "postal_code": "1212",
+    "region": null,
+    "country_code": "BD"
+   },
+   "location": {
+    "lat": 23.792206699999998,
+    "lng": 90.4223483
+   },
+   "phone_raw": "01757-522299",
+   "website_url": "http://www.thefoodplatter.com/",
+   "rating": 4.6,
+   "review_count": 54,
+   "price_level": null,
+   "hours": {
+    "friday": [
+     "11:30 AM–11:30 PM"
+    ],
+    "saturday": [
+     "8:30 AM–1:30 AM"
+    ],
+    "sunday": [
+     "8:30 AM–1:30 AM"
+    ],
+    "monday": [
+     "8:30 AM–1:30 AM"
+    ],
+    "tuesday": [
+     "8:30 AM–1:30 AM"
+    ],
+    "wednesday": [
+     "8:30 AM–1:30 AM"
+    ],
+    "thursday": [
+     "8:30 AM–1:30 AM"
+    ]
+   },
+   "status_text": "Open · Closes 11:30 PM",
+   "plus_code": null,
+   "timezone": "Asia/Dhaka",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJg9gSSwDHVTcR7bJ_aU1acDM",
+   "reservation_url": null,
+   "order_url": "https://foodiboxbd.com/food_platter",
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdXNWMVfVD5yIwDnaOUMCVENZKSUlswQYGSCDttcsZyyL3_y1K2QKSnKYk7CyfqxF6GeYoCA5020QjZkdT-S26fSoTLTzpwGYZd52bgB2RPSFCiTQwjGB0YigTRWKODDIrnjPtL=w119-h92-k-no",
+   "attributes": {},
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJNYCUDQDHVTcRbZ-EG2mgl3o",
+    "cid": "8833705567404203885",
+    "data_id": "0x3755c7000d948035:0x7a97a0691b849f6d"
+   },
+   "name": "Almajlis Arabian Restaurant | مطعم المجلس العربي",
+   "primary_category": "Family restaurant",
+   "categories": [
+    "Family restaurant"
+   ],
+   "address": {
+    "full": "2nd Floor, Faisal Tower, 27 North C/A, Dhaka 1212",
+    "street": "2nd Floor, Faisal Tower, 27 North C/A",
+    "city": "Dhaka",
+    "postal_code": "1212",
+    "region": null,
+    "country_code": "BD"
+   },
+   "location": {
+    "lat": 23.7952571,
+    "lng": 90.41307719999999
+   },
+   "phone_raw": "01830-000233",
+   "website_url": "https://almajlisarabianrestaurant.com/",
+   "rating": 4.6,
+   "review_count": 1118,
+   "price_level": null,
+   "hours": {
+    "friday": [
+     "11 AM–4 AM"
+    ],
+    "saturday": [
+     "11 AM–4 AM"
+    ],
+    "sunday": [
+     "11 AM–4 AM"
+    ],
+    "monday": [
+     "11 AM–4 AM"
+    ],
+    "tuesday": [
+     "11 AM–4 AM"
+    ],
+    "wednesday": [
+     "11 AM–4 AM"
+    ],
+    "thursday": [
+     "11 AM–4 AM"
+    ]
+   },
+   "status_text": "Open · Closes 4 AM",
+   "plus_code": null,
+   "timezone": "Asia/Dhaka",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJNYCUDQDHVTcRbZ-EG2mgl3o",
+   "reservation_url": null,
+   "order_url": "https://almajlisarabianrestaurant.com/",
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLdqfGh2gB8X4Yjz0vdKnr0MhQ0aWI9GWvEx-2UP1GAXwDJ7IKy-K9GX0O_sACv-8bUpMvQpoP4wi7yFK_Jw-MTV6ZvIe4AqEC_Mk8os_2m3kw8K3suIIBwP9-SKYiCUeZj7J8ZbkqaGRx40=w163-h92-k-no",
+   "attributes": {
+    "Accessibility": [
+     "Wheelchair-accessible seating",
+     "Wheelchair-accessible toilet"
+    ]
+   },
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJv1y9EgDHVTcR0lASf_KLmw4",
+    "cid": "1052588811551396050",
+    "data_id": "0x3755c70012bd5cbf:0xe9b8bf27f1250d2"
+   },
+   "name": "Vestro Restaurant",
+   "primary_category": "Restaurant",
+   "categories": [
+    "Restaurant",
+    "Shopping mall"
+   ],
+   "address": {
+    "full": "Holland center, Dhaka 1212",
+    "street": "Holland center",
+    "city": "Dhaka",
+    "postal_code": "1212",
+    "region": null,
+    "country_code": "BD"
+   },
+   "location": {
+    "lat": 23.7828342,
+    "lng": 90.4255846
+   },
+   "phone_raw": "01625-605372",
+   "website_url": null,
+   "rating": 4.7,
+   "review_count": 20,
+   "price_level": null,
+   "hours": {
+    "friday": [
+     "11 AM–11 PM"
+    ],
+    "saturday": [
+     "11 AM–11 PM"
+    ],
+    "sunday": [
+     "11 AM–11 PM"
+    ],
+    "monday": [
+     "11 AM–11 PM"
+    ],
+    "tuesday": [
+     "11 AM–11 PM"
+    ],
+    "wednesday": [
+     "11 AM–11 PM"
+    ],
+    "thursday": [
+     "11 AM–11 PM"
+    ]
+   },
+   "status_text": "Open · Closes 11 PM",
+   "plus_code": null,
+   "timezone": "Asia/Dhaka",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJv1y9EgDHVTcR0lASf_KLmw4",
+   "reservation_url": null,
+   "order_url": null,
+   "menu_url": null,
+   "thumbnail_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLfilJ692GaHAhtZuKJZzgbWQRfI83caYhA-4IBRh-d6OMdlBCu6a3LtIr_rY-WvJb3_bhZFQGyYjvonUE1ATVQFeebWCHegA3a_kpaG7wrV2x7b4-fcjDm21AjEZFhjgPk48oTo42IMrXw=w122-h92-k-no",
+   "attributes": {},
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  }
+ ]
+}

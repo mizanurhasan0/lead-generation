@@ -1,0 +1,279 @@
+{
+ "raw_count": 5,
+ "warnings": [
+  "raw_count:5"
+ ],
+ "fallback_hits": {},
+ "places": [
+  {
+   "ids": {
+    "place_id": "ChIJ_UbNVbC1RIYRTavD-VMmvZA",
+    "cid": "10429534454174427981",
+    "data_id": "0x8644b5b055cd46fd:0x90bd2653f9c3ab4d"
+   },
+   "name": "Dear Diary Coffee",
+   "primary_category": "Coffee shop",
+   "categories": [
+    "Coffee shop",
+    "Art cafe",
+    "Vegan restaurant",
+    "Vegetarian restaurant"
+   ],
+   "address": {
+    "full": "1212 Chicon St #103, Austin, TX 78702, United States",
+    "street": "1212 Chicon St #103",
+    "city": "Austin",
+    "postal_code": "78702",
+    "region": "Texas",
+    "country_code": "US"
+   },
+   "location": {
+    "lat": 30.2743717,
+    "lng": -97.7201973
+   },
+   "phone_raw": "+1 512-489-6757",
+   "website_url": "https://deardiary.coffee/",
+   "rating": 4.8,
+   "review_count": null,
+   "price_level": null,
+   "hours": {
+    "friday": [
+     "7 AM–7 PM"
+    ]
+   },
+   "status_text": "Closed · Opens 7 AM",
+   "plus_code": null,
+   "timezone": "America/Chicago",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJ_UbNVbC1RIYRTavD-VMmvZA",
+   "reservation_url": null,
+   "order_url": null,
+   "menu_url": null,
+   "thumbnail_url": null,
+   "attributes": {
+    "Accessibility": [
+     "Wheelchair-accessible entrance",
+     "Wheelchair-accessible seating",
+     "Wheelchair-accessible toilet"
+    ]
+   },
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJDbXf03G1RIYROhj9Cwwv600",
+    "cid": "5614633089234704442",
+    "data_id": "0x8644b571d3dfb50d:0x4deb2f0c0bfd183a"
+   },
+   "name": "Bennu Coffee",
+   "primary_category": "Coffee shop",
+   "categories": [
+    "Coffee shop",
+    "Espresso bar"
+   ],
+   "address": {
+    "full": "2001 E Martin Luther King Jr Blvd, Austin, TX 78702, United States",
+    "street": "2001 E Martin Luther King Jr Blvd",
+    "city": "Austin",
+    "postal_code": "78702",
+    "region": "Texas",
+    "country_code": "US"
+   },
+   "location": {
+    "lat": 30.279812,
+    "lng": -97.7196223
+   },
+   "phone_raw": "+1 512-478-4700",
+   "website_url": "http://www.bennucoffee.com/",
+   "rating": 4.5,
+   "review_count": null,
+   "price_level": null,
+   "hours": {
+    "friday": [
+     "Open 24 hours"
+    ]
+   },
+   "status_text": "Open 24 hours",
+   "plus_code": null,
+   "timezone": "America/Chicago",
+   "description": "Relaxed 24-hour coffee house serving sustainable, fair trade coffee & locally sourced food.",
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJDbXf03G1RIYROhj9Cwwv600",
+   "reservation_url": null,
+   "order_url": null,
+   "menu_url": null,
+   "thumbnail_url": null,
+   "attributes": {
+    "Accessibility": [
+     "Wheelchair-accessible car park",
+     "Wheelchair-accessible entrance",
+     "Wheelchair-accessible seating",
+     "Wheelchair-accessible toilet"
+    ]
+   },
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJe183tCW1RIYRegUwl5jCcx0",
+    "cid": "2122253810048959866",
+    "data_id": "0x8644b525b4375f7b:0x1d73c2989730057a"
+   },
+   "name": "Desnudo Coffee: East Austin",
+   "primary_category": "Coffee shop",
+   "categories": [
+    "Coffee shop",
+    "Cafe",
+    "Coffee roastery",
+    "Coffee stand",
+    "Coffee wholesaler",
+    "Espresso bar"
+   ],
+   "address": {
+    "full": "2505 Webberville Rd, Austin, TX 78702, United States",
+    "street": "2505 Webberville Rd",
+    "city": "Austin",
+    "postal_code": "78702",
+    "region": "Texas",
+    "country_code": "US"
+   },
+   "location": {
+    "lat": 30.2630986,
+    "lng": -97.7137874
+   },
+   "phone_raw": null,
+   "website_url": "http://www.desnudocoffee.com/",
+   "rating": 4.8,
+   "review_count": null,
+   "price_level": null,
+   "hours": {
+    "friday": [
+     "7 AM–2 PM"
+    ]
+   },
+   "status_text": "Closed · Opens 7 AM",
+   "plus_code": null,
+   "timezone": "America/Chicago",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJe183tCW1RIYRegUwl5jCcx0",
+   "reservation_url": null,
+   "order_url": "https://order.toasttab.com/online/desnudo-coffee-webberville-2505-webberville-road?diningOption=takeout&rwg_token=ALcMQYa3ZiQaa7GgdXz6XwwCf6YUHU8-wgaOx5VpDLledqyArVXuw0O1A9bHYkO-k7h6ES4n_6IFd3fTg5Xy04aIwVsPNUPcufXYkqSxi9KFrVVeBGO6ZQQ%3D",
+   "menu_url": null,
+   "thumbnail_url": null,
+   "attributes": {
+    "Accessibility": [
+     "Wheelchair-accessible car park",
+     "Wheelchair-accessible entrance",
+     "Wheelchair-accessible seating"
+    ]
+   },
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJ_dGdD1K1RIYRgE5HobTpAFo",
+    "cid": "6485440425422704256",
+    "data_id": "0x8644b5520f9dd1fd:0x5a00e9b4a1474e80"
+   },
+   "name": "Praxis Coffee Roasters",
+   "primary_category": "Coffee shop",
+   "categories": [
+    "Coffee shop"
+   ],
+   "address": {
+    "full": "114 Linden St, Austin, TX 78702, United States",
+    "street": "114 Linden St",
+    "city": "Austin",
+    "postal_code": "78702",
+    "region": "Texas",
+    "country_code": "US"
+   },
+   "location": {
+    "lat": 30.2531303,
+    "lng": -97.7107199
+   },
+   "phone_raw": "+1 512-994-4982",
+   "website_url": "http://www.praxiscoffee.com/",
+   "rating": 4.7,
+   "review_count": null,
+   "price_level": null,
+   "hours": {
+    "friday": [
+     "7 AM–3 PM"
+    ]
+   },
+   "status_text": "Closed · Opens 7 AM",
+   "plus_code": null,
+   "timezone": "America/Chicago",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJ_dGdD1K1RIYRgE5HobTpAFo",
+   "reservation_url": null,
+   "order_url": null,
+   "menu_url": null,
+   "thumbnail_url": null,
+   "attributes": {
+    "Accessibility": [
+     "Wheelchair-accessible car park",
+     "Wheelchair-accessible entrance",
+     "Wheelchair-accessible seating",
+     "Wheelchair-accessible toilet"
+    ]
+   },
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "ids": {
+    "place_id": "ChIJ0S8AJAC1RIYRLIa71SkPRXc",
+    "cid": "8594292136260372012",
+    "data_id": "0x8644b50024002fd1:0x77450f29d5bb862c"
+   },
+   "name": "UFO Coffee & Tea",
+   "primary_category": "Coffee shop",
+   "categories": [
+    "Coffee shop"
+   ],
+   "address": {
+    "full": "2307 1/2 Manor Rd, Austin, TX 78722, United States",
+    "street": "2307 1/2 Manor Rd",
+    "city": "Austin",
+    "postal_code": "78722",
+    "region": "Texas",
+    "country_code": "US"
+   },
+   "location": {
+    "lat": 30.2844171,
+    "lng": -97.71734699999999
+   },
+   "phone_raw": "+1 512-850-5150",
+   "website_url": "http://ufo-coffee.com/",
+   "rating": 4.9,
+   "review_count": null,
+   "price_level": null,
+   "hours": {
+    "friday": [
+     "7 AM–4 PM"
+    ]
+   },
+   "status_text": "Closed · Opens 7 AM",
+   "plus_code": null,
+   "timezone": "America/Chicago",
+   "description": null,
+   "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJ0S8AJAC1RIYRLIa71SkPRXc",
+   "reservation_url": null,
+   "order_url": null,
+   "menu_url": null,
+   "thumbnail_url": null,
+   "attributes": {
+    "Accessibility": [
+     "Wheelchair-accessible car park",
+     "Wheelchair-accessible entrance"
+    ]
+   },
+   "source": "fast_search",
+   "fetched_at": "2026-01-01T00:00:00Z"
+  }
+ ]
+}

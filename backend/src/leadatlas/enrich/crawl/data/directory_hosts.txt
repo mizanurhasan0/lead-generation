@@ -1,0 +1,11 @@
+# Directory and aggregator sites (04-enrich.md section 11.4), suffix match on the registrable domain.
+yelp.com
+tripadvisor.com
+foursquare.com
+yellowpages.com
+yell.com
+linktr.ee
+booking.com
+zomato.com
+justdial.com
+sulekha.com

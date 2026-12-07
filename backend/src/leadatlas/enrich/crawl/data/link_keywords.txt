@@ -1,0 +1,48 @@
+# Link keyword buckets (04-enrich.md section 4.5), hand-written starter list.
+# Format: <bucket> <page_kind> <keyword> [<keyword> ...]; a hyphen joins the tokens of one keyword.
+# Bucket 10 ("anything else") has no keywords.
+
+# 100 contact
+100 contact contact contacts contact-us contactus get-in-touch reach-us enquiry enquiries inquiry
+100 contact kontakt kontaktformular kontaktieren
+100 contact contactez-nous nous-contacter coordonnees
+100 contact contacto contactenos contactanos contactar
+100 contact contatti contatto contattaci
+100 contact contato contactos fale-conosco contacte-nos
+100 contact jogajog jogajog-korun যোগাযোগ
+
+# 90 legal notice
+90 legal impressum imprint legal-notice legal-disclosure site-notice anbieterkennzeichnung mentions-legales aviso-legal note-legali
+
+# 80 about
+80 about about about-us aboutus who-we-are our-story team our-team company staff people management leadership
+80 about ueber-uns uber-uns über-uns wir-ueber-uns unternehmen
+80 about a-propos qui-sommes-nous equipe notre-equipe societe
+80 about sobre-nosotros quienes-somos nosotros equipo empresa acerca-de
+80 about chi-siamo azienda
+80 about sobre sobre-nos quem-somos equipa
+80 about amader-somporke amader-shomporke amader-kotha আমাদের-সম্পর্কে
+
+# 65 locations
+65 other locations location branches branch stores store-locator offices find-us directions showroom outlets
+65 other standorte standort filialen anfahrt
+65 other magasins agences nos-agences plan-d-acces
+65 other sucursales ubicacion ubicaciones tiendas donde-estamos
+65 other sedi dove-siamo negozi punti-vendita
+65 other lojas unidades onde-estamos localizacao
+65 other shakha thikana শাখা ঠিকানা
+
+# 60 support
+60 other support help helpdesk customer-service customer-care faq
+60 other hilfe kundenservice kundendienst
+60 other aide assistance service-client
+60 other ayuda soporte atencion-al-cliente
+60 other assistenza supporto aiuto
+60 other ajuda suporte atendimento
+60 other sahajjo সহায়তা
+
+# 50 careers
+50 other careers career jobs vacancies join-us work-with-us karriere stellenangebote carrieres recrutement emploi empleo trabaja-con-nosotros lavora-con-noi carreiras trabalhe-conosco vagas
+
+# 40 privacy and terms
+40 legal privacy privacy-policy terms terms-of-service terms-and-conditions cookie-policy datenschutz datenschutzerklaerung agb confidentialite politique-de-confidentialite cgv privacidad politica-de-privacidad terminos informativa-privacy privacidade politica-de-privacidade termos

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Contact | Lumen Photo Studio</title>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+  <header><nav><a href="/">Home</a><a href="/work">Work</a><a href="/contact">Contact</a></nav></header>
+  <main>
+    <h1>Get in touch</h1>
+    <p>Our studio offers architectural photography, interior shoots and drone footage for property
+    listings, hotels and restaurants across the region. Every project starts with a short call to
+    understand the space, the light and the story you want to tell.</p>
+    <p>We plan each shoot around the sun. Morning light suits east-facing rooms and lobbies, late
+    afternoon light suits terraces, pools and dining rooms. For dark interiors we bring our own
+    lighting kit and blend several exposures so the view from the window stays visible.</p>
+    <p>Delivery takes five working days. You receive web-sized and print-sized images, a short
+    vertical video for social media on request, and a licence that covers your website, listing
+    platforms, brochures and advertising for as long as you own or run the property.</p>
+    <p>Prices depend on the size of the space and the number of final images. A small apartment
+    starts with fifteen edited photos; a hotel usually needs two days and sixty to eighty images
+    including rooms, suites, restaurant, spa and exterior shots at blue hour.</p>
+    <p>Not sure what you need? Tell us about the property and we will suggest a shot list. If you
+    are an agency with recurring listings, ask about our monthly package with priority booking
+    and same-week delivery during the busy spring season.</p>
+    <p>We protect this form with Cloudflare Turnstile so that our inbox stays free of spam.</p>
+    <form action="/contact" method="post">
+      <label>Name <input name="name"></label>
+      <label>Email <input name="email" type="email"></label>
+      <label>Message <textarea name="message"></textarea></label>
+      <div class="cf-turnstile" data-sitekey="0x0000000000000000000000"></div>
+      <button type="submit">Send</button>
+    </form>
+  </main>
+  <footer><a href="mailto:studio@lumenphoto.studio">studio@lumenphoto.studio</a></footer>
+</body>
+</html>
