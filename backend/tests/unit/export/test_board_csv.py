@@ -55,4 +55,4 @@ def test_the_page_names_the_source_and_does_not_show_unknown_as_zero() -> None:
     page = PAGE.read_text(encoding="utf-8")
     assert "Overture Maps Foundation" in page
     assert "not verified" in page
-    assert "l.confidence == null ?" in page
+    assert "l.confidence == null ?" in PAGE.with_name("app.js").read_text(encoding="utf-8")

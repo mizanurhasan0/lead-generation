@@ -444,6 +444,11 @@ listed. The Google row fills gaps from all matches that pass `min_confidence` (u
 matched place is hidden only when each of its contacts is shown on that row; text search still
 finds the row by that place's name and address. Emails flagged `mx_fail` or `disposable` are not chosen.
 
+Lead board search: the typed kind of business is read by `domain.understand_category` (synonyms,
+plurals, a few typos, Bangla) and matched on the category text with PostgreSQL regular
+expressions; every word of the name/area search must appear. `only` narrows to one exact
+category, and the page reports the most common categories of the match.
+
 ## 3. Dedup identity for `business`
 
 One real-world business is one row across all jobs. Precedence: `place_id`, then `cid`, then `data_id`, then the fallback fingerprint.

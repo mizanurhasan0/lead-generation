@@ -3,6 +3,7 @@
 It imports nothing else from the project and performs no I/O.
 """
 
+from leadatlas.domain.category_search import CategoryGroup, understand_category
 from leadatlas.domain.enums import (
     BlockKind,
     BreakerState,
@@ -70,6 +71,7 @@ from leadatlas.domain.models import (
     BlockSignal,
     BreakerRecord,
     CanaryRun,
+    CategoryCount,
     Cell,
     CellQuery,
     CellRecord,
@@ -197,6 +199,8 @@ __all__ = [
     "CanaryMode",
     "CanaryOutcome",
     "CanaryRun",
+    "CategoryCount",
+    "CategoryGroup",
     "Cell",
     "CellId",
     "CellQuery",
@@ -331,4 +335,5 @@ __all__ = [
     "best_contact",
     "ranked_contacts",
     "site_target",
+    "understand_category",
 ]

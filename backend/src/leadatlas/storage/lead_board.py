@@ -4,6 +4,7 @@ The merge rule and the SQL are in ``lead_board_sql``.
 """
 
 import json
+import re
 from collections.abc import AsyncIterator, Mapping, Sequence
 from typing import Final
 
@@ -11,17 +12,21 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncConnection
 
 from leadatlas.domain import (
+    CategoryCount,
     GeoPoint,
     LeadBoardPage,
     LeadBoardQuery,
     LeadBoardRow,
     LeadBoardSort,
     LeadSourceFilter,
+    understand_category,
 )
 from leadatlas.storage.db import Database
 from leadatlas.storage.lead_board_sql import BOARD
 
 STREAM_BATCH: Final = 500
+FACETS: Final = 14
+_TEXT_WORDS: Final = 8
 
 _ORDER: Final[Mapping[LeadBoardSort, str]] = {
     LeadBoardSort.PRIORITY: (
@@ -39,18 +44,39 @@ def _like(value: str) -> str:
     return f"%{escaped}%"
 
 
+def _whole(terms: Sequence[str]) -> str:
+    """Any of ``terms`` as whole words, plural or not."""
+    return rf"\m(?:{'|'.join(map(re.escape, terms))})(?:s|es)?(?![[:alnum:]])"
+
+
+def _category(phrase: str, params: dict[str, object]) -> str:
+    """The clause for a typed kind of business; its regular expressions go into ``params``."""
+    alternatives: list[str] = []
+    for i, group in enumerate(understand_category(phrase)):
+        patterns = [rf"\m{re.escape(word)}" for word in group.starts]
+        patterns += [_whole((word,)) for word in group.words]
+        if group.any_of:
+            patterns.append(_whole(group.any_of))
+        names = [f"category_{i}_{j}" for j in range(len(patterns))]
+        params.update(zip(names, patterns, strict=True))
+        alternatives.append(" AND ".join(f"category_text ~ :{name}" for name in names))
+    return "(" + " OR ".join(f"({a})" for a in alternatives) + ")" if alternatives else "false"
+
+
 def _where(query: LeadBoardQuery) -> tuple[str, dict[str, object]]:
     clauses = ["(source = 'google' OR confidence IS NULL OR confidence >= :min_confidence)"]
     params: dict[str, object] = {"min_confidence": query.min_confidence}
     if query.source is not LeadSourceFilter.ALL:
         clauses.append("source = :source")
         params["source"] = query.source.value
-    if query.text and query.text.strip():
-        clauses.append("search_text LIKE :text")
-        params["text"] = _like(query.text)
+    for i, word in enumerate((query.text or "").split()[:_TEXT_WORDS]):
+        clauses.append(f"search_text LIKE :text_{i}")
+        params[f"text_{i}"] = _like(word)
     if query.category and query.category.strip():
-        clauses.append("category_text LIKE :category")
-        params["category"] = _like(query.category)
+        clauses.append(_category(query.category, params))
+    if query.only:
+        clauses.append("lower(category) = :only")
+        params["only"] = query.only.strip().lower()
     flags = (
         (query.has_phone, "phone IS NOT NULL"),
         (query.has_email, "email IS NOT NULL"),
@@ -89,11 +115,25 @@ class PgLeadBoard:
             f"count(*) FILTER (WHERE NOT has_own_site) FROM board WHERE {where}"
         )
 
+        every, every_params = _where(query.model_copy(update={"only": None}))
+        every_params["profile"] = self._profile
+        facets_sql = text(
+            f"{BOARD} SELECT lower(category) AS name, count(*) AS count FROM board "  # noqa: S608
+            f"WHERE {every} AND category IS NOT NULL GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT {FACETS}"
+        )
+
         async def work(conn: AsyncConnection) -> LeadBoardPage:
             total, phones, emails, no_site = (await conn.execute(counts_sql, params)).one()
+            facets = (await conn.execute(facets_sql, every_params)).mappings()
+            categories = tuple(CategoryCount.model_validate(dict(f)) for f in facets)
             rows = await self._rows(conn, query, query.limit, query.offset)
             return LeadBoardPage(
-                rows=rows, total=total, with_phone=phones, with_email=emails, no_website=no_site
+                rows=rows,
+                total=total,
+                with_phone=phones,
+                with_email=emails,
+                no_website=no_site,
+                categories=categories,
             )
 
         return await self._db.run(work, isolation="REPEATABLE READ", read_only=True)

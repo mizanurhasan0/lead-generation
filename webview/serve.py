@@ -25,7 +25,12 @@ from leadatlas.bootstrap import LeadBoard, open_lead_board  # noqa: E402
 from leadatlas.domain import LeadBoardQuery, Settings  # noqa: E402
 from leadatlas.export import write_board_csv  # noqa: E402
 
-PAGE = Path(__file__).with_name("index.html")
+ASSETS = {
+    "/": ("index.html", "text/html; charset=utf-8"),
+    "/style.css": ("style.css", "text/css; charset=utf-8"),
+    "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+}
+CSP = "default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'"
 PORT = 8765
 HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 SCORE_EVERY_S = 30.0
@@ -45,7 +50,11 @@ class Backend:
         self._lock = threading.Lock()
 
     def run[T](self, coro: Coroutine[object, object, T], timeout_s: float = 60) -> T:
-        return asyncio.run_coroutine_threadsafe(coro, self._loop).result(timeout=timeout_s)
+        future = asyncio.run_coroutine_threadsafe(coro, self._loop)
+        try:
+            return future.result(timeout=timeout_s)
+        finally:
+            future.cancel()  # no effect once done; stops the query after a timeout
 
     def refresh_scores(self) -> None:
         """Score newly collected Google leads, at most every ``SCORE_EVERY_S``."""
@@ -63,27 +72,30 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(403)
             return
         url = urlsplit(self.path)
-        if url.path == "/":
-            self._send(PAGE.read_bytes(), "text/html; charset=utf-8")
+        if url.path in ASSETS:
+            name, kind = ASSETS[url.path]
+            self._send(Path(__file__).with_name(name).read_bytes(), kind)
             return
         if url.path not in {"/data", "/categories", "/leads.csv"}:
             self.send_error(404)
             return
         try:
-            self._api(url.path, dict(parse_qsl(url.query)))
+            query = LeadBoardQuery.model_validate(dict(parse_qsl(url.query)))
         except ValidationError:
             self.send_error(400, "bad filter")
+            return
+        try:
+            self._api(url.path, query)
         except Exception as exc:  # boundary: the page shows that the data could not be read
             self.log_error("%r", exc)
             self.send_error(500, "cannot read the leads; is the database running?")
 
-    def _api(self, path: str, params: dict[str, str]) -> None:
+    def _api(self, path: str, query: LeadBoardQuery) -> None:
         backend = self.backend
         if path == "/categories":
             body = json.dumps(backend.run(backend.board.categories())).encode()
             self._send(body, "application/json")
             return
-        query = LeadBoardQuery.model_validate(params)
         backend.refresh_scores()
         if path == "/leads.csv":
             self._send_csv(query)
@@ -105,6 +117,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(length))
         self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Security-Policy", CSP)
+        self.send_header("X-Content-Type-Options", "nosniff")
         if filename:
             self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
         self.end_headers()

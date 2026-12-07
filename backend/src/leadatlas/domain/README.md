@@ -19,6 +19,7 @@ base types from `leadatlas.domain.base`.
 | `errors.py` | `LeadAtlasError` and its subclasses |
 | `ids.py` | `NewType` ids (`BusinessId`, `JobId`, `ExportId`, ...) |
 | `selection.py` | `ranked_contacts`, `best_contact`: the one definition of "best contact" |
+| `category_search.py` | `understand_category`: which kinds of business typed words mean (English and Bangla) |
 | `base.py` | `DomainModel` and constrained types (`UtcDatetime`, `CountryCode`, `JsonValue`, ...) |
 
 ## Rules

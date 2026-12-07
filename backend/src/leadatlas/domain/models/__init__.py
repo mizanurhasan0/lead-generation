@@ -43,6 +43,7 @@ from leadatlas.domain.models.job_state import CellRecord, JobCounts
 from leadatlas.domain.models.lead import LeadScore, LeadView, ScorePart, ScoreProfile
 from leadatlas.domain.models.open_data import (
     BOARD_PAGE_MAX,
+    CategoryCount,
     LeadBoardPage,
     LeadBoardQuery,
     LeadBoardRow,
@@ -62,6 +63,7 @@ __all__ = [
     "BlockSignal",
     "BreakerRecord",
     "CanaryRun",
+    "CategoryCount",
     "Cell",
     "CellQuery",
     "CellRecord",

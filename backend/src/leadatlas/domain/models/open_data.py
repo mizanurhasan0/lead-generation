@@ -54,7 +54,10 @@ class LeadBoardQuery(DomainModel):
 
     source: LeadSourceFilter = LeadSourceFilter.ALL
     text: str | None = Field(default=None, max_length=120, description="name or address")
-    category: str | None = Field(default=None, max_length=120)
+    category: str | None = Field(
+        default=None, max_length=120, description="what the person typed; see category_search"
+    )
+    only: str | None = Field(default=None, max_length=120, description="one exact category")
     has_phone: bool = False
     has_email: bool = False
     no_website: bool = False
@@ -93,6 +96,13 @@ class LeadBoardRow(DomainModel):
     score_reasons: tuple[str, ...] = ()
 
 
+class CategoryCount(DomainModel):
+    """How many matching leads carry one category."""
+
+    name: str
+    count: int
+
+
 class LeadBoardPage(DomainModel):
     """One page and the counts over everything that matches the filters."""
 
@@ -101,3 +111,6 @@ class LeadBoardPage(DomainModel):
     with_phone: int
     with_email: int
     no_website: int
+    categories: tuple[CategoryCount, ...] = Field(
+        default=(), description="most common first, ignoring ``only``"
+    )

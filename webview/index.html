@@ -4,174 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LeadAtlas leads</title>
-<style>
-  :root { --bg:#f6f7f9; --card:#fff; --line:#e2e5ea; --text:#1c2430; --muted:#667085; --link:#1557b0; }
-  * { box-sizing: border-box; }
-  body { font: 14px/1.45 system-ui, sans-serif; margin: 0; padding: 16px; background: var(--bg); color: var(--text); }
-  main { max-width: 960px; margin: 0 auto; }
-  h1 { font-size: 20px; margin: 0; }
-  .muted { color: var(--muted); }
-  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
-  input, select, button, .btn { font: inherit; padding: 6px 10px; border: 1px solid #ccd2dc; border-radius: 6px; background: var(--card); color: inherit; }
-  button:disabled { opacity: .4; }
-  button:not(:disabled), .btn { cursor: pointer; }
-  .stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; min-width: 110px; }
-  .stat b { display: block; font-size: 20px; }
-  .lead { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; display: flex; gap: 14px; }
-  .badge { width: 64px; flex: none; text-align: center; font-size: 11px; color: var(--muted); }
-  .badge b { display: block; font-size: 22px; color: var(--text); }
-  .body { min-width: 0; overflow-wrap: anywhere; }
-  .name { font-weight: 600; font-size: 15px; }
-  a { color: var(--link); margin-right: 12px; }
-  a.btn { text-decoration: none; margin: 0; }
-  summary { cursor: pointer; color: var(--muted); }
-  #list.loading { opacity: .5; }
-  #error { color: #a40000; }
-  .pager { display: flex; gap: 10px; align-items: center; justify-content: center; margin: 14px 0; }
-</style>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<main>
-<h1>LeadAtlas leads</h1>
-<div class="muted">Google Maps and Overture Maps, duplicates merged. Mobile numbers without a website come first.</div>
-<div id="error"></div>
-<form id="filters">
-  <div class="bar">
-    <input name="text" placeholder="Search name or area, e.g. gulshan" size="30">
-    <input name="category" placeholder="Category, e.g. restaurant" list="categories" value="restaurant">
-    <datalist id="categories"></datalist>
-    <select name="source">
-      <option value="all">Both sources</option>
-      <option value="google">Google Maps</option>
-      <option value="overture">Overture</option>
-    </select>
-    <select name="sort">
-      <option value="priority">Best prospects</option>
-      <option value="reviews">Most reviews</option>
-      <option value="rating">Highest rating</option>
-    </select>
+<header>
+  <div class="wrap">
+    <p class="brand">LeadAtlas</p>
+    <h1>Who do you want to call today?</h1>
+    <form id="filters" role="search">
+      <div class="search">
+        <label>
+          <span>Kind of business</span>
+          <input name="category" maxlength="120" autocomplete="off" list="categories"
+            placeholder="restaurant, software firm, ফার্মেসি">
+        </label>
+        <label>
+          <span>Area or business name</span>
+          <input name="text" maxlength="120" autocomplete="off" placeholder="gulshan, mirpur 11">
+        </label>
+        <button type="submit">Search</button>
+      </div>
+      <datalist id="categories"></datalist>
+      <div class="picks" id="picks" aria-label="Popular searches"></div>
+      <div class="options">
+        <label class="toggle"><input type="checkbox" name="has_phone"><span>Has phone</span></label>
+        <label class="toggle"><input type="checkbox" name="has_email"><span>Has email</span></label>
+        <label class="toggle"><input type="checkbox" name="no_website"><span>No website</span></label>
+        <label class="toggle" title="Hides Overture records rated below 70% confidence. Records without a rating stay.">
+          <input type="checkbox" name="reliable"><span>Trusted records only</span></label>
+        <select name="source" aria-label="Data source">
+          <option value="all">Google and Overture</option>
+          <option value="google">Google Maps only</option>
+          <option value="overture">Overture only</option>
+        </select>
+        <select name="sort" aria-label="Order">
+          <option value="priority">Best prospects first</option>
+          <option value="reviews">Most reviews first</option>
+          <option value="rating">Highest rating first</option>
+        </select>
+      </div>
+    </form>
   </div>
-  <div class="bar">
-    <label><input type="checkbox" name="has_phone" checked> has phone</label>
-    <label><input type="checkbox" name="has_email"> has email</label>
-    <label><input type="checkbox" name="no_website" checked> no website listed</label>
-    <label title="Hides Overture records with a confidence below 70%. Records with unknown confidence are kept."><input type="checkbox" name="reliable" checked> hide low-trust Overture</label>
-    <a class="btn" id="csv" href="/leads.csv">Download CSV</a>
+</header>
+<main class="wrap">
+  <div id="facets" class="facets" aria-label="Narrow by category"></div>
+  <div class="summary">
+    <p id="summary" role="status">Loading leads…</p>
+    <a class="download" id="csv" href="/leads.csv">Download CSV</a>
   </div>
-</form>
-<div class="stats" id="stats"></div>
-<div id="list"></div>
-<div class="pager">
-  <button type="button" id="prev">‹ Previous</button>
-  <span class="muted" id="range"></span>
-  <button type="button" id="next">Next ›</button>
-</div>
-<footer class="muted">Contains data from <a href="https://docs.overturemaps.org/guides/places/" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a>.
-The licence depends on the original data source (recorded as CDLA-Permissive-2.0 or Apache-2.0; not verified).</footer>
+  <p id="error" role="alert"></p>
+  <ul id="list"></ul>
+  <nav class="pager" id="pager" aria-label="Pages" hidden>
+    <button type="button" id="prev">Previous</button>
+    <span id="range"></span>
+    <button type="button" id="next">Next</button>
+  </nav>
+  <footer>Contains data from <a href="https://docs.overturemaps.org/guides/places/" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a>.
+    The licence depends on the original data source (recorded as CDLA-Permissive-2.0 or Apache-2.0; not verified).</footer>
 </main>
-<script>
-// Every value from the data sources is untrusted: inserted with textContent, links http(s) only.
-const $ = id => document.getElementById(id);
-const form = $('filters');
-const SIZE = 50;
-let offset = 0, total = 0, request = null, timer = null;
-
-function el(tag, text, cls) {
-  const node = document.createElement(tag);
-  if (text != null) node.textContent = text;
-  if (cls) node.className = cls;
-  return node;
-}
-
-function link(parent, url, label) {
-  if (!url || !/^https?:\/\//i.test(url)) return;
-  const a = el('a', label);
-  a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-  parent.append(a);
-}
-
-function params() {
-  const f = form.elements;
-  const p = new URLSearchParams({ source: f.source.value, sort: f.sort.value });
-  for (const name of ['text', 'category']) if (f[name].value.trim()) p.set(name, f[name].value.trim());
-  for (const name of ['has_phone', 'has_email', 'no_website']) if (f[name].checked) p.set(name, 'true');
-  if (f.reliable.checked) p.set('min_confidence', '0.7');
-  return p;
-}
-
-function card(l) {
-  const box = el('div', null, 'lead'), badge = el('div', null, 'badge'), body = el('div', null, 'body');
-  if (l.source === 'google') badge.append(el('b', l.score ?? '–'), el('span', 'Google score'));
-  else badge.append(el('b', l.confidence == null ? '–' : Math.round(l.confidence * 100) + '%'),
-    el('span', l.confidence == null ? 'trust unknown' : 'Overture trust'));
-  body.append(el('div', l.name, 'name'));
-  body.append(el('div', [l.category, l.rating && `★ ${l.rating} (${l.review_count ?? '?'})`, l.address,
-    l.also_in_overture && 'also in Overture'].filter(Boolean).join(' · '), 'muted'));
-  body.append(el('div', [
-    l.phone && `Phone: ${l.phone}${l.phone_type ? ` (${l.phone_type.replaceAll('_', ' ')})` : ''}`,
-    l.email && `Email: ${l.email}`,
-  ].filter(Boolean).join('     ') || 'No phone or email'));
-  const links = el('div');
-  link(links, l.website_url, 'website');
-  link(links, l.social_url, 'social page');
-  link(links, l.map_url || 'https://www.google.com/maps/search/?api=1&query=' +
-    encodeURIComponent([l.name, l.address].filter(Boolean).join(' ')), 'map');
-  body.append(links);
-  if (l.score_reasons.length) {
-    const details = el('details');
-    details.append(el('summary', 'why this score (Google data only)'), ...l.score_reasons.map(r => el('div', r)));
-    body.append(details);
-  }
-  box.append(badge, body);
-  return box;
-}
-
-async function load() {
-  request?.abort();
-  request = new AbortController();
-  const p = params();
-  $('csv').href = '/leads.csv?' + p;
-  p.set('offset', offset); p.set('limit', SIZE);
-  $('list').classList.add('loading');
-  try {
-    const response = await fetch('/data?' + p, { signal: request.signal });
-    if (!response.ok) throw new Error(response.statusText);
-    const data = await response.json();
-    total = data.total;
-    $('stats').replaceChildren(...[['matching leads', data.total], ['with phone', data.with_phone],
-      ['with email', data.with_email], ['no website listed', data.no_website]].map(([label, n]) => {
-      const box = el('div', null, 'stat');
-      box.append(el('b', n.toLocaleString()), el('span', label, 'muted'));
-      return box;
-    }));
-    $('list').replaceChildren(...(data.rows.length ? data.rows.map(card) : [el('div', 'No leads match these filters.', 'muted')]));
-    $('range').textContent = total ? `${offset + 1}–${offset + data.rows.length} of ${total.toLocaleString()}` : '';
-    $('prev').disabled = offset === 0;
-    $('next').disabled = offset + SIZE >= total;
-    $('error').textContent = '';
-    $('list').classList.remove('loading');
-  } catch (e) {
-    if (e.name === 'AbortError') return;
-    $('error').textContent = 'Could not load leads: ' + e.message;
-    $('list').classList.remove('loading');
-  }
-}
-
-form.addEventListener('submit', e => e.preventDefault());
-form.addEventListener('input', () => {
-  offset = 0;
-  clearTimeout(timer);
-  timer = setTimeout(load, 300);
-});
-$('prev').onclick = () => { offset = Math.max(0, offset - SIZE); load(); scrollTo(0, 0); };
-$('next').onclick = () => { offset += SIZE; load(); scrollTo(0, 0); };
-fetch('/categories').then(r => r.json()).then(list => $('categories').replaceChildren(...list.map(c => {
-  const option = el('option');
-  option.value = c;
-  return option;
-}))).catch(() => {});
-load();
-</script>
+<script src="/app.js"></script>
 </body>
 </html>
