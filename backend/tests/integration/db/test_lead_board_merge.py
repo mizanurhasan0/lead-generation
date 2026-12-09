@@ -1,5 +1,7 @@
 """The board's merge rule: never lose a business or a contact."""
 
+import json
+
 import pytest
 
 from leadatlas.domain import (
@@ -10,6 +12,9 @@ from leadatlas.domain import (
     OpenPlace,
     WebsiteKind,
 )
+from leadatlas.enrich import DefaultWebsiteClassifier, LibPhoneNormalizer
+from leadatlas.opendata import OsmParser
+from leadatlas.opendata.overture import Skip
 from leadatlas.storage import PgLeadBoard, PgOpenPlaceRepo
 from leadatlas.storage.db import Database
 from leadatlas.storage.repositories import Repositories, build_repositories
@@ -205,3 +210,40 @@ async def test_punctuation_does_not_split_a_name_and_the_hidden_one_is_searchabl
         query=LeadBoardQuery(text="blue-cafe"),
     )
     assert [r.source for r in rows] == [LeadSourceFilter.GOOGLE]
+
+
+def osm(source_id: str, name: str, **tags: str) -> OpenPlace:
+    """An OpenStreetMap place at the same spot as ``named`` places."""
+    element = {
+        "type": "node", "id": int(source_id.rsplit("/", 1)[1]), "lat": 23.7808, "lon": 90.4106,
+        "tags": {"name": name, "amenity": "cafe"} | tags,
+    }  # fmt: skip
+    place = OsmParser(LibPhoneNormalizer(), DefaultWebsiteClassifier(), "BD").read(
+        json.dumps(element)
+    )
+    assert not isinstance(place, Skip)
+    return place
+
+
+async def test_an_osm_twin_of_an_overture_place_is_hidden_when_it_adds_nothing(
+    db: Database, clock: FakeClock
+) -> None:
+    rows = await board_of(
+        db,
+        clock,
+        named("ov", "Blue Cafe", phones=["+8801912345678"], confidence=0.9),
+        osm("osm:node/1", "Blue Cafe", phone="01912345678"),
+    )
+    assert [r.key for r in rows] == ["ov"]
+
+
+async def test_an_osm_place_with_an_extra_contact_stays_listed(
+    db: Database, clock: FakeClock
+) -> None:
+    rows = await board_of(
+        db,
+        clock,
+        named("ov", "Blue Cafe", phones=["+8801912345678"], confidence=0.9),
+        osm("osm:node/1", "Blue Cafe", phone="01912345678", email="cafe@blue.example"),
+    )
+    assert {r.key for r in rows} == {"ov", "osm:node/1"}

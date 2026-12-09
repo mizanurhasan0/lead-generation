@@ -112,6 +112,17 @@ shown AS (
         AND (o.social_url IS NULL
             OR coalesce({_same_url("o.social_url", "g.social_url")}, false))
 ),
+twins AS (
+    SELECT o.source_id AS osm_id
+    FROM open_place o
+    JOIN open_place t ON t.source = 'overture' AND t.name_key = o.name_key
+        AND abs(t.lat - o.lat) < 0.00135 AND abs(t.lng - o.lng) < 0.00147
+        AND (o.phone_e164 IS NULL OR t.phone_e164 = o.phone_e164)
+        AND (o.email IS NULL OR lower(t.email) = lower(o.email))
+        AND (o.website_url IS NULL OR t.website_url = o.website_url)
+    WHERE o.source = 'osm' AND o.name_key <> ''
+        AND NOT EXISTS (SELECT 1 FROM shown x WHERE x.source_id = t.source_id)
+),
 board AS (
     SELECT * FROM google
     UNION ALL
@@ -121,5 +132,6 @@ board AS (
         NULL::jsonb, o.confidence, false, lower(o.name || ' ' || coalesce(o.address, ''))
     FROM open_place o
     WHERE NOT EXISTS (SELECT 1 FROM shown x WHERE x.source_id = o.source_id)
+        AND NOT EXISTS (SELECT 1 FROM twins w WHERE w.osm_id = o.source_id)
 )
 """  # noqa: S608 - built from this module's constants only
