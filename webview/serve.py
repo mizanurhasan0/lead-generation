@@ -30,7 +30,7 @@ ASSETS = {
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
 }
-CSP = "default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'"
+CSP = "default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com https://tile.opentopomap.org; base-uri 'none'; form-action 'self'"
 PORT = 8765
 HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 SCORE_EVERY_S = 30.0

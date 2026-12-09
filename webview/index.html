@@ -9,24 +9,40 @@
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <p class="brand">LeadAtlas</p>
-    <h1>Who do you want to call today?</h1>
-    <form id="filters" role="search">
+  <form id="filters" role="search">
+    <div class="bar">
+      <p class="brand">LeadAtlas</p>
+      <h1 class="sr">Who do you want to call today?</h1>
       <div class="search">
         <label>
-          <span>Describe the leads you want, in English, Bangla or Banglish</span>
+          <span class="sr">Describe the leads you want, in English, Bangla or Banglish</span>
           <input name="q" maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search"
             placeholder="nearest software firm in Gulshan without website">
         </label>
         <button type="submit">Search</button>
       </div>
-      <div class="reading" id="reading" aria-live="polite"></div>
-      <div class="examples" id="examples" aria-label="Example searches"><span>Try:</span></div>
-      <div class="picks" id="picks" aria-label="Popular kinds of business"></div>
+      <button type="button" id="fbtn" class="fbtn" aria-expanded="false" aria-controls="fpanel">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        <span>Filters</span><b id="fcount" class="badge" hidden>0</b>
+      </button>
+      <a class="fbtn dl" id="csv" href="/leads.csv" title="Download these leads as CSV">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Download CSV</span>
+      </a>
+    </div>
+    <div class="reading" id="reading" aria-live="polite"></div>
+    <div id="fpanel" class="fpanel" hidden>
+      <h2>Show only</h2>
       <div class="options">
-        <label class="toggle"><input type="checkbox" name="has_phone"><span>Has phone</span></label>
-        <label class="toggle"><input type="checkbox" name="has_email"><span>Has email</span></label>
+        <div class="seg" role="radiogroup" aria-label="Contact details">
+          <span class="seglabel">Contact</span>
+          <button type="button" role="radio" data-c="any">Any</button>
+          <button type="button" role="radio" data-c="phone">Phone number</button>
+          <button type="button" role="radio" data-c="email">Email</button>
+          <button type="button" role="radio" data-c="both">Phone and email</button>
+        </div>
+        <input type="checkbox" name="has_phone" hidden>
+        <input type="checkbox" name="has_email" hidden>
         <label class="toggle" title="Hides Overture records rated below 70% confidence. Records without a rating stay.">
           <input type="checkbox" name="reliable"><span>Trusted records only</span></label>
         <select name="website" aria-label="Website">
@@ -34,6 +50,9 @@
           <option value="no">No website</option>
           <option value="yes">Has a website</option>
         </select>
+      </div>
+      <h2>Source and order</h2>
+      <div class="options">
         <select name="source" aria-label="Data source">
           <option value="all">Google and Overture</option>
           <option value="google">Google Maps only</option>
@@ -46,24 +65,58 @@
           <option value="rating">Highest rating first</option>
         </select>
       </div>
-    </form>
-  </div>
+      <h2>Kind of business</h2>
+      <div class="picks" id="picks" aria-label="Popular kinds of business"></div>
+      <h2>Try a search</h2>
+      <div class="examples" id="examples" aria-label="Example searches"></div>
+    </div>
+  </form>
 </header>
-<main class="wrap">
-  <div id="facets" class="facets" aria-label="Narrow by category"></div>
-  <div class="summary">
-    <p id="summary" role="status">Loading leads…</p>
-    <a class="download" id="csv" href="/leads.csv">Download CSV</a>
-  </div>
-  <p id="error" role="alert"></p>
-  <ul id="list"></ul>
-  <nav class="pager" id="pager" aria-label="Pages" hidden>
-    <button type="button" id="prev">Previous</button>
-    <span id="range"></span>
-    <button type="button" id="next">Next</button>
-  </nav>
-  <footer>Contains data from <a href="https://docs.overturemaps.org/guides/places/" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a>.
-    The licence depends on the original data source (recorded as CDLA-Permissive-2.0 or Apache-2.0; not verified).</footer>
+<main class="split">
+  <div class="tabs">
+      <button type="button" id="tprev" class="tabnav prev" aria-label="Scroll categories left" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div id="facets" class="facets" role="group" aria-label="Narrow by category"></div>
+      <button type="button" id="tnext" class="tabnav next" aria-label="Scroll categories right" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  <section class="side" id="side">
+    <p id="summary" class="sr" role="status">Loading leads…</p>
+    <p id="error" role="alert"></p>
+    <ul id="list"></ul>
+    <nav class="pager" id="pager" aria-label="Pages" hidden>
+      <button type="button" id="prev">Previous</button>
+      <span id="range"></span>
+      <button type="button" id="next">Next</button>
+    </nav>
+    <footer>Contains data from <a href="https://docs.overturemaps.org/guides/places/" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a>.
+      The licence depends on the original data source (recorded as CDLA-Permissive-2.0 or Apache-2.0; not verified).</footer>
+  </section>
+  <section class="mapwrap" aria-label="Map of the leads on this page">
+    <svg id="map" role="img" aria-label="Leads plotted by position"></svg>
+    <div class="mapctl">
+      <div class="layers">
+        <button type="button" id="lbtn" class="ctl" aria-label="Map type" aria-expanded="false" aria-controls="lmenu" title="Map type">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 8.5l10 5.5 10-5.5L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m2 12.5 10 5.5 10-5.5M2 16.5 12 22l10-5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        </button>
+        <div id="lmenu" role="radiogroup" aria-label="Map type" hidden>
+          <button type="button" role="radio" data-type="map"><i class="sw sw-map"></i><span>Map</span></button>
+          <button type="button" role="radio" data-type="satellite"><i class="sw sw-sat"></i><span>Satellite</span></button>
+          <button type="button" role="radio" data-type="terrain"><i class="sw sw-ter"></i><span>Terrain</span></button>
+        </div>
+      </div>
+      <div class="zoom">
+        <button type="button" id="zin" class="ctl" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button type="button" id="zout" class="ctl" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button type="button" id="zfit" class="ctl" aria-label="Show all leads" title="Show all leads"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <p class="maphint" id="maphint"></p>
+    <p class="credit" id="credit"></p>
+    <div id="detail" hidden></div>
+  </section>
 </main>
 <script src="/app.js"></script>
 </body>
