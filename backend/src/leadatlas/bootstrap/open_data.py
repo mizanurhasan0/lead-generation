@@ -16,11 +16,14 @@ from leadatlas.domain import (
     LeadScore,
     LocationSpec,
     OpenPlace,
+    OpenSource,
     Settings,
 )
 from leadatlas.enrich import DefaultWebsiteClassifier, LibPhoneNormalizer
 from leadatlas.jobs.container import Container
 from leadatlas.opendata import (
+    OsmDownloader,
+    OsmParser,
     OvertureDownloader,
     OvertureParser,
     ReadStats,
@@ -47,34 +50,45 @@ class ImportResult:
 class OvertureImport:
     """Resolve the area, download its places (or reuse a file) and store them."""
 
-    def __init__(self, container: Container, downloader: OvertureDownloader) -> None:
+    def __init__(
+        self,
+        container: Container,
+        downloader: OvertureDownloader,
+        osm_downloader: OsmDownloader | None = None,
+    ) -> None:
         self._container = container
         self._downloader = downloader
+        self._osm_downloader = osm_downloader or OsmDownloader()
         self._repo = PgOpenPlaceRepo(container.db, container.clock)
 
     async def run(
-        self, location: LocationSpec, *, file: Path | None, data_dir: Path
+        self, location: LocationSpec, *, file: Path | None, data_dir: Path, source: str = "overture"
     ) -> ImportResult:
-        """Import ``location``; with ``file`` nothing is downloaded."""
+        """Import ``location`` from ``source``; with ``file`` nothing is downloaded."""
+        dataset = OpenSource(source)
         area = await self._container.geocoder.resolve(location)
         box = area.bbox
         if isinstance(location, CityLocation):
             label = f"{location.name.strip()} {area.country_code or ''}".strip().lower()
         else:
             label = f"box {box.min_lat},{box.min_lng},{box.max_lat},{box.max_lng}"
+        if dataset is OpenSource.OSM:
+            label = f"osm {label}"
         if file is None:
             file = data_dir / f"{file_slug(label)}.geojsonseq"
-            await self._downloader.download(box, file)
+            downloader = self._osm_downloader if dataset is OpenSource.OSM else self._downloader
+            await downloader.download(box, file)
         settings = self._container.settings
-        parser = OvertureParser(
+        parser_type = OsmParser if dataset is OpenSource.OSM else OvertureParser
+        parser = parser_type(
             LibPhoneNormalizer(),
             DefaultWebsiteClassifier(frozenset(settings.fetch_allowed_ports)),
             area.country_code,
         )
-        source, stats = file, ReadStats()
+        data_file, stats = file, ReadStats()
 
         def batches() -> Iterator[list[OpenPlace]]:
-            return read_batches(source, parser, stats=stats)
+            return read_batches(data_file, parser, stats=stats)
 
         count = await self._repo.replace_area(label, batches)
         return ImportResult(label, count, file, stats.skipped)

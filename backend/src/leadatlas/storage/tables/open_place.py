@@ -24,6 +24,7 @@ class OpenPlaceRow(Base):
     __tablename__ = "open_place"
 
     source_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    source: Mapped[str] = mapped_column(Text, server_default="overture")
     area: Mapped[str] = mapped_column(Text)
     name: Mapped[str] = mapped_column(Text)
     category: Mapped[str | None] = mapped_column(Text)
@@ -43,6 +44,7 @@ class OpenPlaceRow(Base):
     __table_args__ = (
         CheckConstraint("name <> ''", name="name_not_empty"),
         CheckConstraint("confidence BETWEEN 0 AND 1", name="confidence_range"),
+        CheckConstraint("source IN ('overture', 'osm')", name="source_known"),
         Index("ix_open_place_area", "area"),
         Index("ix_open_place_phone_e164", "phone_e164"),
         Index("ix_open_place_name_key", "name_key"),

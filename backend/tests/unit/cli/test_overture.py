@@ -28,9 +28,10 @@ class FakeImporter:
         self.calls: list[tuple[LocationSpec, Path | None, Path]] = []
 
     async def run(
-        self, location: LocationSpec, *, file: Path | None, data_dir: Path
+        self, location: LocationSpec, *, file: Path | None, data_dir: Path, source: str = "overture"
     ) -> ImportResultView:
         self.calls.append((location, file, data_dir))
+        self.source = source
         if self.error is not None:
             raise self.error
         return Result("dhaka bd", 1234, data_dir / "dhaka-bd.geojsonseq", self.skipped)

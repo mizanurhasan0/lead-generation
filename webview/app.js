@@ -167,13 +167,13 @@ function item(l) {
   const score = google ? (l.score ?? '–') : (l.confidence == null ? '–' : Math.round(l.confidence * 100));
   const badge = el('b', score, 'score');
   badge.title = [google ? 'Prospect score from Google Maps data, out of 100'
-    : 'How sure Overture is that this record is right (%)', ...l.score_reasons].join('\n');
+    : 'How sure the open dataset is that this record is right (%)', ...l.score_reasons].join('\n');
   const body = el('div', null, 'body');
   const top = el('div', null, 'top');
   top.append(el('h2', l.name), el('span', l.distance_km == null ? '' : km(l.distance_km), 'dist'));
   const meta = el('div', null, 'meta');
   for (const part of [l.category, l.rating && `★ ${l.rating} (${l.review_count ?? '?'})`,
-    l.source === 'overture' ? 'Overture' : l.also_in_overture ? 'Google + Overture' : 'Google']) {
+    l.source === 'overture' ? 'Overture' : l.source === 'osm' ? 'OpenStreetMap' : l.also_in_overture ? 'Google + Overture' : 'Google']) {
     if (part) meta.append(el('span', part));
   }
   body.append(top, meta);
@@ -515,7 +515,12 @@ function select(key, { center = false, scroll = false } = {}) {
   view.pop = true;
   for (const [k, li] of items) li.classList.toggle('sel', k === key);
   const p = view.pts.find(q => q.l.key === key);
-  if (center && p) { view.cx = p.x; view.cy = p.y; view.z = Math.max(view.z, 15); }
+  if (center && p) {
+    view.z = Math.max(view.z, 15);
+    view.cx = p.x; view.cy = p.y;
+    // On phones the detail card covers the lower part of the map, so keep the pin in the upper part.
+    if (matchMedia('(max-width: 860px)').matches) view.cy += view.h * 0.2 / pxPerWorld();
+  }
   if (scroll) items.get(key)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   drawMap();
   renderDetail();

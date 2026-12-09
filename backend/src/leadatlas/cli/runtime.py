@@ -195,7 +195,7 @@ class OvertureImportPort(Protocol):
     """``bootstrap.OvertureImport``."""
 
     async def run(
-        self, location: LocationSpec, *, file: Path | None, data_dir: Path
+        self, location: LocationSpec, *, file: Path | None, data_dir: Path, source: str
     ) -> ImportResultView:
         """Import the places of ``location``."""
         ...

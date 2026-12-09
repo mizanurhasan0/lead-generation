@@ -19,6 +19,10 @@ OVERTURE_ATTRIBUTION: Final = (
     "(CDLA-Permissive-2.0 or Apache-2.0; not verified). "
     "https://docs.overturemaps.org/guides/places/"
 )
+OSM_ATTRIBUTION: Final = (
+    "Contains OpenStreetMap data, (c) OpenStreetMap contributors, ODbL 1.0. "
+    "https://www.openstreetmap.org/copyright"
+)
 """A column of its own on every row that carries open data, so the file stays plain CSV."""
 
 
@@ -30,8 +34,10 @@ def _encoded(rows: Iterable[Sequence[object]]) -> bytes:
 
 def _cells(row: LeadBoardRow) -> list[object]:
     data = row.model_dump(mode="json")
-    open_data = row.source is LeadSourceFilter.OVERTURE or row.also_in_overture
-    values = [*(data[c] for c in BOARD_CSV_COLUMNS), OVERTURE_ATTRIBUTION if open_data else None]
+    credit = OSM_ATTRIBUTION if row.source is LeadSourceFilter.OSM else None
+    if row.source is LeadSourceFilter.OVERTURE or row.also_in_overture:
+        credit = OVERTURE_ATTRIBUTION
+    values = [*(data[c] for c in BOARD_CSV_COLUMNS), credit]
     # Scraped text is untrusted: the project's formula guard applies to every text cell.
     return [encode_csv_text(v, excel_text=True) if isinstance(v, str) else v for v in values]
 

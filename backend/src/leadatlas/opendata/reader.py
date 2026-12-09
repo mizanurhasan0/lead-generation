@@ -5,10 +5,10 @@ import unicodedata
 from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
-from typing import IO, Final
+from typing import IO, Final, Protocol
 
 from leadatlas.domain import OpenDataUnavailable, OpenPlace
-from leadatlas.opendata.overture import OvertureParser, Skip
+from leadatlas.opendata.overture import Skip
 
 BATCH_SIZE: Final = 2000
 MAX_LINE_BYTES: Final = 1_000_000
@@ -20,6 +20,14 @@ SAME_PLACE_M: Final = 150.0
 _M_PER_DEG: Final = 111_195.0
 _LAT_CELL: Final = SAME_PLACE_M / _M_PER_DEG
 _LNG_CELL: Final = 0.01  # at least SAME_PLACE_M wide below 82 degrees of latitude
+
+
+class LineParser(Protocol):
+    """Turns one line of a data file into a place, or says why not."""
+
+    def read(self, line: str) -> OpenPlace | Skip:
+        """The place on ``line``, or why there is none."""
+        ...
 
 
 @dataclass(slots=True)
@@ -106,7 +114,7 @@ def _lines(stream: IO[bytes]) -> Iterator[str | None]:
 
 
 def read_batches(
-    path: Path, parser: OvertureParser, size: int = BATCH_SIZE, stats: ReadStats | None = None
+    path: Path, parser: LineParser, size: int = BATCH_SIZE, stats: ReadStats | None = None
 ) -> Iterator[list[OpenPlace]]:
     """Yield the file's places in batches, counting into ``stats`` (reset first).
 

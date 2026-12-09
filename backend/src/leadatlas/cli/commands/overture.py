@@ -31,10 +31,12 @@ def _location(city: str | None, country: str | None, bbox: str | None) -> Locati
         raise validation_problem(exc) from exc
 
 
-async def _import(state: AppState, location: LocationSpec, file: Path | None, into: Path) -> int:
+async def _import(
+    state: AppState, location: LocationSpec, file: Path | None, into: Path, source: str
+) -> int:
     async with state.factories.overture(state.settings()) as importer:
         try:
-            result = await importer.run(location, file=file, data_dir=into)
+            result = await importer.run(location, file=file, data_dir=into, source=source)
         except InvalidInput as exc:
             raise UsageProblem(str(exc)) from exc
     lines = [f"Imported   {result.places:,} places for {result.area}", f"Data file  {result.file}"]
@@ -64,10 +66,15 @@ def import_places(  # noqa: PLR0913, PLR0917 - one parameter per Typer option
         Path | None,
         typer.Option("--file", exists=True, dir_okay=False, help="Reuse a downloaded file."),
     ] = None,
+    source: Annotated[
+        str, typer.Option("--source", help="overture or osm (OpenStreetMap).")
+    ] = "overture",
     data_dir: Annotated[
         Path, typer.Option("--data-dir", help="Where downloads are kept.")
     ] = DEFAULT_DATA_DIR,
 ) -> int:
     """Download and store the places of an area; importing again replaces that area."""
+    if source not in {"overture", "osm"}:
+        raise UsageProblem("--source must be overture or osm")
     location = _location(city, country, bbox)
-    return run_async(_import(app_state(ctx), location, file, data_dir))
+    return run_async(_import(app_state(ctx), location, file, data_dir, source))

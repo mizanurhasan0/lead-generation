@@ -50,6 +50,7 @@ from leadatlas.domain.models.open_data import (
     LeadBoardSort,
     LeadSourceFilter,
     OpenPlace,
+    OpenSource,
 )
 from leadatlas.domain.models.place import Address, Place, PlaceIds
 from leadatlas.domain.models.query import LeadFilter, Page, PageRequest
@@ -96,6 +97,7 @@ __all__ = [
     "LocationSpec",
     "MailCheck",
     "OpenPlace",
+    "OpenSource",
     "Page",
     "PageDoc",
     "PageRequest",

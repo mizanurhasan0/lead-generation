@@ -17,10 +17,18 @@ from leadatlas.domain.models.geo import GeoPoint
 BOARD_PAGE_MAX = 200
 
 
+class OpenSource(StrEnum):
+    """Which open dataset a place came from."""
+
+    OVERTURE = "overture"
+    OSM = "osm"
+
+
 class OpenPlace(DomainModel):
     """One business from an open dataset. Unknown values are ``None``, never placeholders."""
 
     source_id: NonEmptyStr
+    source: OpenSource = OpenSource.OVERTURE
     name: NonEmptyStr
     category: str | None = None
     category_path: str | None = Field(default=None, description="space separated, general first")
@@ -41,6 +49,7 @@ class LeadSourceFilter(StrEnum):
     ALL = "all"
     GOOGLE = "google"
     OVERTURE = "overture"
+    OSM = "osm"
 
 
 class LeadBoardSort(StrEnum):

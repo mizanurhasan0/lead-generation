@@ -43,7 +43,7 @@
         </div>
         <input type="checkbox" name="has_phone" hidden>
         <input type="checkbox" name="has_email" hidden>
-        <label class="toggle" title="Hides Overture records rated below 70% confidence. Records without a rating stay.">
+        <label class="toggle" title="Hides Overture and OpenStreetMap records rated below 70% confidence. Records without a rating stay.">
           <input type="checkbox" name="reliable"><span>Trusted records only</span></label>
         <select name="website" aria-label="Website">
           <option value="any">Website: any</option>
@@ -54,9 +54,10 @@
       <h2>Source and order</h2>
       <div class="options">
         <select name="source" aria-label="Data source">
-          <option value="all">Google and Overture</option>
+          <option value="all">All sources</option>
           <option value="google">Google Maps only</option>
           <option value="overture">Overture only</option>
+          <option value="osm">OpenStreetMap only</option>
         </select>
         <select name="sort" aria-label="Order">
           <option value="priority">Best prospects first</option>
@@ -92,7 +93,8 @@
       <button type="button" id="next">Next</button>
     </nav>
     <footer>Contains data from <a href="https://docs.overturemaps.org/guides/places/" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a>.
-      The licence depends on the original data source (recorded as CDLA-Permissive-2.0 or Apache-2.0; not verified).</footer>
+      The licence depends on the original data source (recorded as CDLA-Permissive-2.0 or Apache-2.0; not verified).
+      Also © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL).</footer>
   </section>
   <section class="mapwrap" aria-label="Map of the leads on this page">
     <svg id="map" role="img" aria-label="Leads plotted by position"></svg>

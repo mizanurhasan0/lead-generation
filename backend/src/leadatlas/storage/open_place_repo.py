@@ -13,7 +13,7 @@ from leadatlas.storage.tables import OpenPlaceRow
 type Batches = Callable[[], Iterable[Sequence[OpenPlace]]]
 
 _UPDATED = (
-    "area", "name", "category", "category_path", "address", "lat", "lng", "phone_e164",
+    "source", "area", "name", "category", "category_path", "address", "lat", "lng", "phone_e164",
     "phone_line_type", "email", "website_url", "social_url", "confidence", "imported_at",
 )  # fmt: skip
 
@@ -22,6 +22,7 @@ def _values(place: OpenPlace, area: str, now: object) -> dict[str, object]:
     phone = place.phone
     return {
         "source_id": place.source_id,
+        "source": place.source.value,
         "area": area,
         "name": place.name,
         "category": place.category,

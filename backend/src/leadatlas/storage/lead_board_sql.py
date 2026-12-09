@@ -115,7 +115,7 @@ shown AS (
 board AS (
     SELECT * FROM google
     UNION ALL
-    SELECT 'overture', o.source_id, o.name, o.category, coalesce(o.category_path, ''),
+    SELECT o.source, o.source_id, o.name, o.category, coalesce(o.category_path, ''),
         o.address, o.lat, o.lng, o.phone_e164, o.phone_line_type, o.email, o.website_url,
         o.website_url IS NOT NULL, o.social_url, NULL, NULL::float8, NULL::int, NULL::int,
         NULL::jsonb, o.confidence, false, lower(o.name || ' ' || coalesce(o.address, ''))

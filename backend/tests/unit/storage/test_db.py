@@ -172,7 +172,7 @@ def test_create_database_and_wiring() -> None:
 
 
 def test_migrations_render_offline() -> None:
-    assert head_revision() == "0003_open_confidence"
+    assert head_revision() == "0004_open_source"
     cfg = alembic_config("postgresql+asyncpg://u:p@localhost/x")
     out = io.StringIO()
     cfg.output_buffer = out
