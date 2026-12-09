@@ -22,7 +22,12 @@ ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)  # Settings reads .env from the working directory
 
 from leadatlas.bootstrap import LeadBoard, open_lead_board  # noqa: E402
-from leadatlas.domain import LeadBoardQuery, Settings, understand_search  # noqa: E402
+from leadatlas.domain import (  # noqa: E402
+    LeadBoardQuery,
+    Settings,
+    suggest,
+    understand_search,
+)
 from leadatlas.export import write_board_csv  # noqa: E402
 
 ASSETS = {
@@ -77,8 +82,8 @@ class Handler(BaseHTTPRequestHandler):
             name, kind = ASSETS[url.path]
             self._send(Path(__file__).with_name(name).read_bytes(), kind)
             return
-        if url.path == "/understand":
-            self._understand(url.query)
+        if url.path in {"/understand", "/suggest"}:
+            self._read_line(url.path, url.query)
             return
         if url.path not in {"/data", "/categories", "/leads.csv"}:
             self.send_error(404)
@@ -94,13 +99,17 @@ class Handler(BaseHTTPRequestHandler):
             self.log_error("%r", exc)
             self.send_error(500, "cannot read the leads; is the database running?")
 
-    def _understand(self, query: str) -> None:
-        """How one typed line reads as a search; pure text rules, no database."""
+    def _read_line(self, path: str, query: str) -> None:
+        """How one typed line reads as a search, or ways to finish it; text rules, no database."""
         line = dict(parse_qsl(query)).get("q", "")
         if len(line) > ASK_MAX:
             self.send_error(400, "search too long")
             return
-        self._send(understand_search(line).model_dump_json().encode(), "application/json")
+        if path == "/suggest":
+            body = json.dumps([s.model_dump() for s in suggest(line)]).encode()
+        else:
+            body = understand_search(line).model_dump_json().encode()
+        self._send(body, "application/json")
 
     def _api(self, path: str, query: LeadBoardQuery) -> None:
         backend = self.backend

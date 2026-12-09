@@ -9,8 +9,16 @@ const DEFAULTS = { has_phone: true, has_email: false, reliable: true };
 const PICKS = ['Restaurant', 'Software firm', 'Pharmacy', 'Clinic', 'School', 'Clothing', 'Beauty salon',
   'Hotel', 'Real estate', 'Furniture', 'Marketing', 'Travel'];
 const EXAMPLES = ['nearest software firm in Gulshan without website', 'gulshan e resturant jader website nai',
-  'মিরপুর ১০ এ ফার্মেসি', 'best clinic in Dhanmondi with email'];
-const PART_NAMES = { kind: 'Kind', name: 'Name', area: 'Area', website: 'Website', phone: 'Phone', email: 'Email', order: 'Order' };
+  'মিরপুর ১০ এ ফার্মেসি', 'best clinic in Dhanmondi with email', '4 star restaurant in Banani with 100+ reviews',
+  'facebook ache website nai boutique', 'fast food mobile number ache except KFC and Pizza Hut'];
+const PART_NAMES = { kind: 'Kind', name: 'Name', area: 'Area', website: 'Website', phone: 'Phone', email: 'Email',
+  mobile: 'Phone', social: 'Social', rating: 'Rating', reviews: 'Reviews', exclude: 'Leave out', order: 'Order' };
+// Options and the value that means "not set".
+const CHECKS = ['has_phone', 'has_email', 'reliable', 'mobile_only', 'has_social'];
+const CHOICES = { website: 'any', min_rating: '', min_reviews: '', exclude: '' };
+const SAVED_KEY = 'savedSearches';
+const SAVED_MAX = 20;
+const SUGGEST_MS = 120;
 
 // What the typed line asks for, from /understand. Options it switched on are remembered, so they
 // switch off again when the words that asked for them are deleted; options set by hand stay.
@@ -19,6 +27,7 @@ const fromWords = new Set();
 let here = null;            // the browser's position, once the person allowed it
 let locating = null;        // a pending position request
 let offset = 0, only = '', run = null, timer = null;
+let hints = [], hintAt = -1, hintRun = null, hintTimer = null;   // suggestions while typing
 
 function el(tag, text, cls) {
   const node = document.createElement(tag);
@@ -50,8 +59,11 @@ function filters() {
   const p = new URLSearchParams({ source: fields.source.value, sort: fields.sort.value });
   if (fields.q.value.trim()) p.set('q', fields.q.value.trim());
   if (only) p.set('only', only);
-  for (const name of ['has_phone', 'has_email']) if (fields[name].checked) p.set(name, 'true');
-  if (fields.website.value !== 'any') p.set('website', fields.website.value);
+  for (const name of ['has_phone', 'has_email', 'mobile_only', 'has_social']) if (fields[name].checked) p.set(name, 'true');
+  for (const [name, unset] of Object.entries(CHOICES)) {
+    const value = fields[name].value.trim();
+    if (value !== unset) p.set(name, value);
+  }
   if (fields.reliable.checked) p.set('min_confidence', '0.7');
   return p;
 }
@@ -80,9 +92,22 @@ function restore() {
   fields.source.value = p.get('source') || 'all';
   fields.sort.value = p.get('sort') || 'priority';
   for (const name of ['has_phone', 'has_email']) fields[name].checked = saved ? p.get(name) === 'true' : DEFAULTS[name];
+  for (const name of ['mobile_only', 'has_social']) fields[name].checked = p.get(name) === 'true';
   fields.website.value = p.get('website') || (p.get('no_website') === 'true' ? 'no' : 'any');
+  for (const name of ['min_rating', 'min_reviews']) choose(name, p.get(name) || '');
+  fields.exclude.value = p.get('exclude') || '';
   fields.reliable.checked = saved ? p.has('min_confidence') : DEFAULTS.reliable;
   only = p.get('only') || '';
+}
+
+// Pick a value in a list, adding it when the words asked for one the list does not offer.
+function choose(name, value) {
+  const select = fields[name];
+  if (value && ![...select.options].some(o => o.value === value)) {
+    const label = name === 'min_rating' ? `${value}+ stars` : `${Number(value).toLocaleString()}+ reviews`;
+    select.append(new Option(label, value));
+  }
+  select.value = value;
 }
 
 // Let the typed words set the options they mention, and undo what they no longer mention.
@@ -90,6 +115,8 @@ function applyIntent() {
   const wants = {
     has_phone: intent?.has_phone === true,
     has_email: intent?.has_email === true,
+    mobile_only: intent?.mobile_only === true,
+    has_social: intent?.has_social === true,
   };
   for (const [name, wanted] of Object.entries(wants)) {
     if (wanted && !fields[name].checked) { fields[name].checked = true; fromWords.add(name); }
@@ -100,6 +127,16 @@ function applyIntent() {
   else if (fromWords.delete('website')) fields.website.value = 'any';
   if (intent?.sort) { fields.sort.value = intent.sort; fromWords.add('sort'); }
   else if (fromWords.delete('sort')) fields.sort.value = 'priority';
+  const limits = {
+    min_rating: intent?.min_rating == null ? '' : String(intent.min_rating),
+    min_reviews: intent?.min_reviews == null ? '' : String(intent.min_reviews),
+  };
+  for (const [name, value] of Object.entries(limits)) {
+    if (value) { choose(name, value); fromWords.add(name); }
+    else if (fromWords.delete(name)) fields[name].value = '';
+  }
+  if (intent?.exclude.length) { fields.exclude.value = intent.exclude.join(', '); fromWords.add('exclude'); }
+  else if (fromWords.delete('exclude')) fields.exclude.value = '';
 }
 
 function locate() {
@@ -160,6 +197,13 @@ function distanceNote(value) {
 
 const items = new Map();   // lead key -> its list item
 
+function sourceLabel(l) {
+  if (l.source === 'overture') return 'Overture';
+  if (l.source === 'osm') return 'OpenStreetMap';
+  const extra = [l.also_in_overture && 'Overture', l.also_in_osm && 'OpenStreetMap'].filter(Boolean);
+  return ['Google', ...extra].join(' + ');
+}
+
 function item(l) {
   const li = el('li', null, 'lead');
   li.tabIndex = 0;
@@ -173,7 +217,7 @@ function item(l) {
   top.append(el('h2', l.name), el('span', l.distance_km == null ? '' : km(l.distance_km), 'dist'));
   const meta = el('div', null, 'meta');
   for (const part of [l.category, l.rating && `★ ${l.rating} (${l.review_count ?? '?'})`,
-    l.source === 'overture' ? 'Overture' : l.source === 'osm' ? 'OpenStreetMap' : l.also_in_overture ? 'Google + Overture' : 'Google']) {
+    sourceLabel(l)]) {
     if (part) meta.append(el('span', part));
   }
   body.append(top, meta);
@@ -189,7 +233,8 @@ function item(l) {
 }
 
 function narrowed() {
-  return only || ['has_phone', 'has_email', 'reliable'].some(n => fields[n].checked) || fields.website.value !== 'any';
+  return only || CHECKS.some(n => fields[n].checked) ||
+    Object.entries(CHOICES).some(([name, unset]) => fields[name].value.trim() !== unset);
 }
 
 function emptyState() {
@@ -199,10 +244,14 @@ function emptyState() {
     ? 'No leads match with these options on.'
     : areas ? 'No leads match in this area. Try a nearby area or a simpler kind of business.'
       : 'No leads match. Try a simpler word such as "restaurant".'));
+  if (fields.min_rating.value || fields.min_reviews.value) {
+    box.append(el('p', 'Ratings and review counts come only from Google Maps leads. Overture and OpenStreetMap ' +
+      'leads have none, so a rating or review limit hides them.', 'hint'));
+  }
   if (narrowed()) {
     box.append(button('Turn the options off', () => {
-      for (const name of ['has_phone', 'has_email', 'reliable']) fields[name].checked = false;
-      fields.website.value = 'any';
+      for (const name of CHECKS) fields[name].checked = false;
+      for (const [name, unset] of Object.entries(CHOICES)) fields[name].value = unset;
       fromWords.clear();
       only = '';
       reload();
@@ -328,8 +377,8 @@ function pick(kind) {
 const fpanel = $('fpanel'), fbtn = $('fbtn');
 function setPanel(open) { fpanel.hidden = !open; fbtn.setAttribute('aria-expanded', String(open)); }
 function updateFilterCount() {
-  let n = ['has_phone', 'has_email', 'reliable'].filter(name => fields[name].checked).length;
-  if (fields.website.value !== 'any') n++;
+  let n = CHECKS.filter(name => fields[name].checked).length;
+  n += Object.entries(CHOICES).filter(([name, unset]) => fields[name].value.trim() !== unset).length;
   if (fields.source.value !== 'all') n++;
   if (fields.sort.value !== 'priority') n++;
   if (only) n++;
@@ -357,17 +406,142 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setPanel(false); });
 
-form.addEventListener('submit', e => { e.preventDefault(); setPanel(false); search(); });
+form.addEventListener('submit', e => { e.preventDefault(); setPanel(false); closeHints(); search(); });
 form.addEventListener('input', e => {
   if (e.target.name === 'q') {
     only = '';
     clearTimeout(timer);
     timer = setTimeout(search, TYPING_MS);
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(loadHints, SUGGEST_MS);
     return;
   }
-  for (const name of ['has_phone', 'has_email', 'website', 'sort']) if (e.target.name === name) fromWords.delete(name);
+  fromWords.delete(e.target.name);   // set by hand now; the words no longer own it
+  if (e.target.name === 'exclude') {
+    clearTimeout(timer);
+    timer = setTimeout(reload, TYPING_MS);
+    return;
+  }
   reload();
 });
+
+// ---- Suggestions while typing: finish an area or a kind of business.
+async function loadHints() {
+  const q = fields.q.value;
+  if (!q.trim() || /\s$/.test(q) || document.activeElement !== fields.q) { closeHints(); return; }
+  hintRun?.abort();
+  const mine = hintRun = new AbortController();
+  try {
+    const response = await fetch('/suggest?' + new URLSearchParams({ q }), { signal: mine.signal });
+    if (!response.ok) return;
+    const list = await response.json();
+    if (mine === hintRun && fields.q.value === q) showHints(list);
+  } catch { /* a newer key press, or the server is gone: no suggestions */ }
+}
+
+function showHints(list) {
+  hints = list;
+  hintAt = -1;
+  const box = $('suggest');
+  box.replaceChildren(...list.map((h, i) => {
+    const li = el('li');
+    li.id = 'hint' + i;
+    li.setAttribute('role', 'option');
+    li.setAttribute('aria-selected', 'false');
+    li.append(el('span', h.label), el('small', h.kind === 'area' ? 'Area' : 'Kind'));
+    li.addEventListener('mousedown', e => { e.preventDefault(); useHint(i); });
+    return li;
+  }));
+  box.hidden = !list.length;
+  fields.q.setAttribute('aria-expanded', String(list.length > 0));
+}
+
+function closeHints() {
+  hintRun?.abort();
+  clearTimeout(hintTimer);
+  showHints([]);
+  fields.q.removeAttribute('aria-activedescendant');
+}
+
+function markHint(i) {
+  hintAt = i;
+  for (const li of $('suggest').children) li.setAttribute('aria-selected', String(li.id === 'hint' + i));
+  if (i >= 0) fields.q.setAttribute('aria-activedescendant', 'hint' + i);
+  else fields.q.removeAttribute('aria-activedescendant');
+}
+
+function useHint(i) {
+  fields.q.value = hints[i].line;
+  closeHints();
+  fields.q.focus();
+  search();
+}
+
+fields.q.addEventListener('keydown', e => {
+  if (!hints.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    // Positions cycle through the suggestions and back to the typed line (-1).
+    const step = e.key === 'ArrowDown' ? 1 : -1, n = hints.length + 1;
+    markHint((hintAt + 1 + step + n) % n - 1);
+  } else if ((e.key === 'Enter' || e.key === 'Tab') && hintAt >= 0) {
+    e.preventDefault();
+    useHint(hintAt);
+  } else if (e.key === 'Escape') {
+    e.stopPropagation();
+    closeHints();
+  }
+});
+fields.q.addEventListener('blur', () => setTimeout(closeHints, 0));
+
+// ---- Saved searches, kept in this browser only.
+function savedList() {
+  try {
+    const list = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+    return Array.isArray(list) ? list.filter(s => typeof s?.name === 'string' && typeof s?.params === 'string') : [];
+  } catch { return []; }
+}
+
+function storeSaved(list) {
+  try { localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, SAVED_MAX))); } catch { /* private mode */ }
+  showSaved();
+}
+
+function saveSearch() {
+  const params = filters().toString();
+  const name = (fields.q.value.trim() || 'All leads') + (only ? ` · ${only}` : '');
+  storeSaved([{ name, params }, ...savedList().filter(s => s.params !== params)]);
+  $('savebtn').textContent = 'Saved';
+  setTimeout(() => { $('savebtn').textContent = 'Save this search'; }, 1500);
+}
+
+function openSaved(s) {
+  history.replaceState(null, '', '?' + new URLSearchParams(s.params));
+  fromWords.clear();
+  restore();
+  setPanel(false);
+  search();
+}
+
+function showSaved() {
+  const list = savedList();
+  const nodes = list.map(s => {
+    const item = el('div', null, 'item');
+    const open = button(s.name, () => openSaved(s), 'sname');
+    open.title = 'Open this search';
+    const remove = button('×', e => {
+      e.stopPropagation();   // the item is gone from the page before the panel sees the click
+      storeSaved(savedList().filter(x => x.params !== s.params));
+    }, 'sdel');
+    remove.setAttribute('aria-label', 'Delete the saved search ' + s.name);
+    item.append(open, remove);
+    return item;
+  });
+  if (!list.length) nodes.push(el('p', 'Nothing saved yet. Save a search to come back to it in one click.', 'note'));
+  $('saved').replaceChildren(...nodes);
+}
+$('savebtn').onclick = saveSearch;
+showSaved();
 $('picks').append(...PICKS.map(name => button(name, () => pick(name))));
 $('examples').append(...EXAMPLES.map(text => button(text, () => { fields.q.value = text; search(); })));
 $('prev').onclick = () => { offset = Math.max(0, offset - SIZE); go({ reread: false }); $('side').scrollTop = 0; };

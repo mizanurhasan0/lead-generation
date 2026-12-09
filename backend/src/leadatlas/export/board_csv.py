@@ -34,10 +34,12 @@ def _encoded(rows: Iterable[Sequence[object]]) -> bytes:
 
 def _cells(row: LeadBoardRow) -> list[object]:
     data = row.model_dump(mode="json")
-    credit = OSM_ATTRIBUTION if row.source is LeadSourceFilter.OSM else None
+    credits = []
     if row.source is LeadSourceFilter.OVERTURE or row.also_in_overture:
-        credit = OVERTURE_ATTRIBUTION
-    values = [*(data[c] for c in BOARD_CSV_COLUMNS), credit]
+        credits.append(OVERTURE_ATTRIBUTION)
+    if row.source is LeadSourceFilter.OSM or row.also_in_osm:
+        credits.append(OSM_ATTRIBUTION)
+    values = [*(data[c] for c in BOARD_CSV_COLUMNS), " | ".join(credits) or None]
     # Scraped text is untrusted: the project's formula guard applies to every text cell.
     return [encode_csv_text(v, excel_text=True) if isinstance(v, str) else v for v in values]
 

@@ -170,6 +170,7 @@ from leadatlas.domain.search_intent import (
     Understood,
     understand_search,
 )
+from leadatlas.domain.search_suggest import Suggestion, suggest
 from leadatlas.domain.selection import (
     best_contact,
     ranked_contacts,
@@ -331,6 +332,7 @@ __all__ = [
     "SocialPlatform",
     "StopReason",
     "StorageError",
+    "Suggestion",
     "SweepResult",
     "TaskQueue",
     "TechProfile",
@@ -350,6 +352,7 @@ __all__ = [
     "best_contact",
     "ranked_contacts",
     "site_target",
+    "suggest",
     "understand_category",
     "understand_search",
 ]

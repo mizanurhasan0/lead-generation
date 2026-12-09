@@ -5,6 +5,7 @@ Spec: docs/spec/07-export-cli.md Part A (webhooks are Phase 2). Imports only ``l
 
 from leadatlas.export.board_csv import (
     BOARD_CSV_COLUMNS,
+    OSM_ATTRIBUTION,
     OVERTURE_ATTRIBUTION,
     write_board_csv,
 )
@@ -40,6 +41,7 @@ __all__ = [
     "EXTENSIONS",
     "MAX_ATTEMPTS",
     "MEDIA_TYPES",
+    "OSM_ATTRIBUTION",
     "OVERTURE_ATTRIBUTION",
     "WEBSITE_OK_STATUSES",
     "Cell",

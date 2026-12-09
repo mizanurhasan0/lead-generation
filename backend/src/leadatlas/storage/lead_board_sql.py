@@ -87,9 +87,12 @@ google AS (
             AS social_url,
         b.maps_url AS map_url, b.rating, b.review_count, s.total::int AS score,
         s.parts AS score_parts, NULL::float8 AS confidence,
-        EXISTS (SELECT 1 FROM pairs p WHERE p.business_id = b.id) AS also_in_overture,
+        EXISTS (SELECT 1 FROM pairs p JOIN open_place o ON o.source_id = p.source_id
+            WHERE p.business_id = b.id AND o.source = 'overture') AS also_in_overture,
         lower(b.name || ' ' || coalesce(b.address_full, '') || ' ' || coalesce(t.hidden, ''))
-            AS search_text
+            AS search_text,
+        EXISTS (SELECT 1 FROM pairs p JOIN open_place o ON o.source_id = p.source_id
+            WHERE p.business_id = b.id AND o.source = 'osm') AS also_in_osm
     FROM business b
     LEFT JOIN merged_text t ON t.business_id = b.id
     LEFT JOIN lead_score s ON s.business_id = b.id AND s.profile = :profile
@@ -129,7 +132,7 @@ board AS (
     SELECT o.source, o.source_id, o.name, o.category, coalesce(o.category_path, ''),
         o.address, o.lat, o.lng, o.phone_e164, o.phone_line_type, o.email, o.website_url,
         o.website_url IS NOT NULL, o.social_url, NULL, NULL::float8, NULL::int, NULL::int,
-        NULL::jsonb, o.confidence, false, lower(o.name || ' ' || coalesce(o.address, ''))
+        NULL::jsonb, o.confidence, false, lower(o.name || ' ' || coalesce(o.address, '')), false
     FROM open_place o
     WHERE NOT EXISTS (SELECT 1 FROM shown x WHERE x.source_id = o.source_id)
         AND NOT EXISTS (SELECT 1 FROM twins w WHERE w.osm_id = o.source_id)

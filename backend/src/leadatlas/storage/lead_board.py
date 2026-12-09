@@ -94,7 +94,19 @@ def _where(query: LeadBoardQuery) -> tuple[str, dict[str, object]]:
     if query.only:
         clauses.append("lower(category) = :only")
         params["only"] = query.only.strip().lower()
+    for i, name in enumerate(query.exclude):  # a chain such as KFC, by part of its name
+        clauses.append(f"lower(name) NOT LIKE :exclude_{i}")
+        params[f"exclude_{i}"] = _like(name)
+    for value, clause in (
+        (query.min_rating, "rating >= :min_rating"),
+        (query.min_reviews, "review_count >= :min_reviews"),
+    ):
+        if value is not None:  # a lead without the number is not known to reach it
+            clauses.append(clause)
+            params[clause.rsplit(":", 1)[1]] = value
     flags = (
+        (query.mobile_only, "phone_type IS NOT DISTINCT FROM 'mobile'"),
+        (query.has_social, "social_url IS NOT NULL"),
         (query.has_phone, "phone IS NOT NULL"),
         (query.has_email, "email IS NOT NULL"),
         (query.has_website, "has_own_site"),

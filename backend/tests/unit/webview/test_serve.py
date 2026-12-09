@@ -104,3 +104,17 @@ def test_understand_reads_a_typed_line_without_the_database(
 def test_understand_refuses_a_very_long_line(monkeypatch: pytest.MonkeyPatch) -> None:
     status, _ = get(monkeypatch, "/understand?q=" + "a" * 201)
     assert status == 400
+
+
+def test_suggest_finishes_the_last_word_without_the_database(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    status, body = get(monkeypatch, "/suggest?q=" + quote("pharmacy in gul"))
+    assert status == 200
+    first = json.loads(body)[0]
+    assert first == {"label": "Gulshan", "kind": "area", "line": "pharmacy in Gulshan "}
+
+
+def test_suggest_refuses_a_very_long_line(monkeypatch: pytest.MonkeyPatch) -> None:
+    status, _ = get(monkeypatch, "/suggest?q=" + "a" * 201)
+    assert status == 400

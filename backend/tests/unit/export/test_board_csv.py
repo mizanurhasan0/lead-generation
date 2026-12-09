@@ -4,7 +4,12 @@ from collections.abc import AsyncIterator, Sequence
 from pathlib import Path
 
 from leadatlas.domain import LeadBoardRow, LeadSourceFilter
-from leadatlas.export import BOARD_CSV_COLUMNS, OVERTURE_ATTRIBUTION, write_board_csv
+from leadatlas.export import (
+    BOARD_CSV_COLUMNS,
+    OSM_ATTRIBUTION,
+    OVERTURE_ATTRIBUTION,
+    write_board_csv,
+)
 
 PAGE = Path(__file__).parents[4] / "webview" / "index.html"
 
@@ -42,11 +47,17 @@ async def test_open_data_rows_carry_the_attribution_and_stay_plain_csv() -> None
             row(1),
             row(2, also_in_overture=True),
             row(3, source=LeadSourceFilter.OVERTURE, name="=1+1", confidence=None),
+            row(4, also_in_osm=True),
         ]
     )
     assert rows[0] == [*BOARD_CSV_COLUMNS, "attribution"]
     assert {len(r) for r in rows} == {len(rows[0])}
-    assert [r[-1] for r in rows[1:]] == ["", OVERTURE_ATTRIBUTION, OVERTURE_ATTRIBUTION]
+    assert [r[-1] for r in rows[1:]] == [
+        "",
+        OVERTURE_ATTRIBUTION,
+        OVERTURE_ATTRIBUTION,
+        OSM_ATTRIBUTION,
+    ]
     assert rows[3][0] == "'=1+1"
     assert rows[3][rows[0].index("confidence")] == ""
 

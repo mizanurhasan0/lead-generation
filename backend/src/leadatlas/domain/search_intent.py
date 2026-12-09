@@ -7,42 +7,43 @@ answer is instant, free and the same every time. Words that match no rule are ke
 search, so "Star Kabab" still finds the restaurant. Each understood piece is reported back with
 the words it came from, so the page can show how the line was read.
 
-Reading order: contact wishes ("no website"), then nearness and order ("nearest", "best"), then
-areas ("Mirpur 10"), then filler; what is left is the kind of business, or else a name.
+Reading order: limits ("4 star", "100+ reviews", "mobile number", "facebook page"), contact
+wishes ("no website"), nearness and order ("nearest", "best"), areas ("Mirpur 10"), names to
+leave out ("except KFC"), then filler; what is left is the kind of business, or else a name.
 """
 
-from collections.abc import Iterable, Sequence
-from enum import StrEnum
 from typing import Final
 
 from leadatlas.domain.base import DomainModel
 from leadatlas.domain.category_search import KIND_WORDS, knows_kind, spell_kind
 from leadatlas.domain.dhaka_areas import AREAS, Area
 from leadatlas.domain.models.open_data import LeadBoardSort
-from leadatlas.domain.typed_text import closest, normal, words
+from leadatlas.domain.search_filters import CUES as LIMIT_CUES
+from leadatlas.domain.search_filters import (
+    read_leave_out,
+    read_mobile,
+    read_rating,
+    read_reviews,
+    read_social,
+)
+from leadatlas.domain.search_reading import (
+    JOINING,
+    LINKING,
+    NEGATIVE,
+    POSITIVE,
+    QUALIFYING,
+    IntentPart,
+    Reading,
+    Understood,
+    Word,
+    run_of,
+    word_set,
+)
+from leadatlas.domain.typed_text import closest, normal
 
-MAX_WORDS: Final = 24
+__all__ = ["IntentPart", "SearchIntent", "Understood", "understand_search"]
+
 MAX_AREAS: Final = 3
-
-
-class IntentPart(StrEnum):
-    """What one understood piece of the line sets."""
-
-    KIND = "kind"
-    NAME = "name"
-    AREA = "area"
-    WEBSITE = "website"
-    PHONE = "phone"
-    EMAIL = "email"
-    ORDER = "order"
-
-
-class Understood(DomainModel):
-    """One piece of the line as it was read: ``label`` for people, ``typed`` as written."""
-
-    part: IntentPart
-    label: str
-    typed: str
 
 
 class SearchIntent(DomainModel):
@@ -56,42 +57,34 @@ class SearchIntent(DomainModel):
     has_email: bool | None = None
     near: bool = False
     sort: LeadBoardSort | None = None
+    min_rating: float | None = None
+    min_reviews: int | None = None
+    mobile_only: bool = False
+    has_social: bool = False
+    exclude: tuple[str, ...] = ()
     understood: tuple[Understood, ...] = ()
     ignored: tuple[str, ...] = ()
 
 
-def _set(text: str) -> frozenset[str]:
-    return frozenset(normal(word) for word in text.split())
-
-
 # Word lists, English, Banglish (Bangla in Latin letters) and Bangla.
 _SUBJECTS: Final = {
-    IntentPart.WEBSITE: _set("website websites site web webpage webside wabsite ওয়েবসাইট সাইট"),
-    IntentPart.PHONE: _set("phone phones number numbers num ফোন নম্বর নাম্বার"),
-    IntentPart.EMAIL: _set("email emails mail gmail ইমেইল ইমেল মেইল"),
+    IntentPart.WEBSITE: word_set("website websites site web webpage webside wabsite ওয়েবসাইট সাইট"),
+    IntentPart.PHONE: word_set("phone phones number numbers num ফোন নম্বর নাম্বার"),
+    IntentPart.EMAIL: word_set("email emails mail gmail ইমেইল ইমেল মেইল"),
 }
 _SUBJECT_NAMES: Final = {
     IntentPart.WEBSITE: "website",
     IntentPart.PHONE: "phone",
     IntentPart.EMAIL: "email",
 }
-_NEGATIVE: Final = _set(
-    "no not without none non missing nai nei nay nahi nae chara chhara sara নাই নেই ছাড়া নি"
-)
-_POSITIVE: Final = _set("with has have having ache ase aache achhe ace soho wala wale আছে সহ ওয়ালা")
-_LINKING: Final = _set(
-    "jader jar jara jegular jeta emon such that which who whose any own their er r but kintu "
-    "যাদের যার যারা এমন কিন্তু এর"
-)
-_JOINING: Final = _set("and or ও এবং")
-_NEAR: Final = _set(
+_NEAR: Final = word_set(
     "near nearest nearby closest close around kache kachhe kase kachakachi kasakasi kacher "
     "nikote pashe pase কাছে কাছাকাছি কাছের নিকটে পাশে"
 )
-_HERE: Final = _set("me my amar here ekhane location আমার এখানে")
-_BEST_RATED: Final = _set("best top rated highest rating ratings sera shera bhalo valo সেরা ভালো")
-_MOST_REVIEWED: Final = _set("popular famous reviews reviewed review jonopriyo জনপ্রিয় বিখ্যাত")
-_FILLER: Final = _set(
+_HERE: Final = word_set("me my amar here ekhane location আমার এখানে")
+_BEST_RATED: Final = word_set("best top rated highest rating ratings sera shera bhalo valo সেরা ভালো")
+_MOST_REVIEWED: Final = word_set("popular famous reviews reviewed review jonopriyo জনপ্রিয় বিখ্যাত")
+_FILLER: Final = word_set(
     "in at on of the for from to a an i want need needs looking look show find search get give "
     "list all some please pls plz dhaka city area e te ke theke gulo guli dekhao dao chai lagbe "
     "khujo khuji koro den amake kon kothay ঢাকা এ তে কে থেকে গুলো গুলি দেখাও দাও চাই লাগবে "
@@ -107,15 +100,16 @@ _SUFFIXES: Final = tuple(
 )
 _CUES: Final = (
     frozenset().union(*_SUBJECTS.values())
-    | _NEGATIVE
-    | _POSITIVE
-    | _LINKING
-    | _JOINING
+    | NEGATIVE
+    | POSITIVE
+    | LINKING
+    | JOINING
     | _NEAR
     | _HERE
     | _BEST_RATED
     | _MOST_REVIEWED
     | _FILLER
+    | LIMIT_CUES
 )
 _ALIASES: Final = {alias: area for area in AREAS for alias in area.aliases}
 _LONGEST_ALIAS: Final = max(map(len, _ALIASES))
@@ -125,59 +119,8 @@ _AREA_TARGETS: Final = frozenset(w for w in _AREA_WORDS if len(w) >= _MIN_FUZZY 
 _KIND_TARGETS: Final = frozenset(w for w in KIND_WORDS if w.isascii())
 
 
-_QUALIFYING: Final = _NEGATIVE | _POSITIVE | _LINKING
-_SUBJECT_PREFIX: Final = _set("mobile contact cell e web")  # "mobile number", "web site"
+_SUBJECT_PREFIX: Final = word_set("mobile contact cell e web")  # "mobile number", "web site"
 _STEM_TARGETS: Final = _AREA_WORDS | KIND_WORDS
-
-
-class _Word:
-    """One word of the line: as typed, as read, and whether a rule has used it."""
-
-    __slots__ = ("read", "segment", "typed", "used")
-
-    def __init__(self, typed: str, segment: int) -> None:
-        self.typed = typed
-        self.read = typed
-        self.segment = segment
-        self.used = False
-
-
-class _Reading:
-    """The line being read and what has been found in it so far."""
-
-    def __init__(self, line: str) -> None:
-        self.words = _split(line)
-        self.fields: dict[str, object] = {}
-        self.understood: list[Understood] = []
-        self.ignored: list[str] = []
-
-    def free(self, among: frozenset[str]) -> list[_Word]:
-        return [w for w in self.words if not w.used and w.read in among]
-
-    def take(self, taken: Iterable[_Word]) -> str:
-        """Mark ``taken`` used; the words as typed, in line order."""
-        chosen = sorted(set(taken), key=self.words.index)
-        for word in chosen:
-            word.used = True
-        return " ".join(w.typed for w in chosen)
-
-    def found(self, part: IntentPart, label: str, typed: str) -> None:
-        self.understood.append(Understood(part=part, label=label, typed=typed))
-
-    def intent(self) -> SearchIntent:
-        order = {part: i for i, part in enumerate(IntentPart)}
-        understood = sorted(self.understood, key=lambda u: order[u.part])
-        return SearchIntent.model_validate(
-            {**self.fields, "understood": tuple(understood), "ignored": tuple(self.ignored)}
-        )
-
-
-def _split(line: str) -> list[_Word]:
-    """Words of ``line``; ``segment`` counts commas, so "cafe, bakery" stays two kinds."""
-    found: list[_Word] = []
-    for segment, piece in enumerate(normal(line).replace(";", ",").replace("।", ",").split(",")):
-        found += [_Word(word, segment) for word in words(piece)]
-    return found[:MAX_WORDS]
 
 
 def _stem(word: str, known: frozenset[str]) -> str | None:
@@ -197,45 +140,33 @@ def _subject(word: str) -> IntentPart | None:
     return None
 
 
-def _run(
-    line: Sequence[_Word], start: int, step: int, among: frozenset[str], limit: int
-) -> list[_Word]:
-    """Up to ``limit`` words next to ``start``, going by ``step``, while they are in ``among``."""
-    found: list[_Word] = []
-    i = start + step
-    while 0 <= i < len(line) and len(found) < limit and line[i].read in among:
-        found.append(line[i])
-        i += step
-    return found
-
-
-def _read_contacts(reading: _Reading) -> None:
+def _read_contacts(reading: Reading) -> None:
     """``no website``, ``website nai``, ``with phone``, ``email ache``; "and" shares a wish.
 
     A subject word on its own ("website") is not a wish: it may be a kind ("web design").
     """
     line = reading.words
-    wishes: dict[IntentPart, tuple[bool, list[_Word]]] = {}
+    wishes: dict[IntentPart, tuple[bool, list[Word]]] = {}
     carried: bool | None = None
     for i, word in enumerate(line):
-        part = _subject(word.read)
+        part = None if word.used else _subject(word.read)
         if part is None:
-            if word.read not in _JOINING and word.read not in _SUBJECT_PREFIX:
+            if word.read not in JOINING and word.read not in _SUBJECT_PREFIX:
                 carried = None
             continue
         same = _SUBJECTS[part] | _SUBJECT_PREFIX
-        before = _run(line, i, -1, same, 1)
-        after = _run(line, i, 1, _SUBJECTS[part], 1)
+        before = run_of(line, i, -1, same, 1)
+        after = run_of(line, i, 1, _SUBJECTS[part], 1)
         edge_left = i - len(before)
         edge_right = i + len(after)
-        around = _run(line, edge_left, -1, _QUALIFYING, 3) + _run(
-            line, edge_right, 1, _QUALIFYING, 2
+        around = run_of(line, edge_left, -1, QUALIFYING, 3) + run_of(
+            line, edge_right, 1, QUALIFYING, 2
         )
-        values = {w.read in _POSITIVE for w in around if w.read in _NEGATIVE | _POSITIVE}
+        values = {w.read in POSITIVE for w in around if w.read in NEGATIVE | POSITIVE}
         wish = False if False in values else (True if values else carried)
         if wish is None:
             continue
-        if not values and edge_left > 0 and line[edge_left - 1].read in _JOINING:
+        if not values and edge_left > 0 and line[edge_left - 1].read in JOINING:
             around.append(line[edge_left - 1])
         wishes.setdefault(part, (wish, [*before, word, *after, *around]))
         carried = wish
@@ -252,7 +183,7 @@ def _read_contacts(reading: _Reading) -> None:
         reading.found(part, f"Has {name}" if wish else f"No {name}", typed)
 
 
-def _read_order(reading: _Reading) -> None:
+def _read_order(reading: Reading) -> None:
     """ "nearest", "কাছে": by distance; "best": by rating; "popular": by reviews."""
     near = reading.free(_NEAR)
     if near:  # nearness wins; "popular" or "best" next to it is not a kind
@@ -281,11 +212,11 @@ def _area_word(word: str) -> str:
     return closest(word, _AREA_TARGETS) or word
 
 
-def _read_areas(reading: _Reading) -> None:
+def _read_areas(reading: Reading) -> None:
     """The areas named, longest name first: "mirpur 10" before "mirpur"; at most three."""
     line = reading.words
     read = [_area_word(w.read) if not w.used else "" for w in line]
-    found: list[tuple[Area, list[_Word]]] = []
+    found: list[tuple[Area, list[Word]]] = []
     for size in range(min(_LONGEST_ALIAS, len(line)), 0, -1):
         for start in range(len(line) - size + 1):
             span = line[start : start + size]
@@ -302,18 +233,18 @@ def _read_areas(reading: _Reading) -> None:
         reading.found(IntentPart.AREA, area.name, " ".join(w.typed for w in span))
 
 
-def _read_kind(reading: _Reading) -> None:
+def _read_kind(reading: Reading) -> None:
     """What is left: a kind of business when it names one ("sofware firm"), else a name."""
-    for word in reading.free(_FILLER | _LINKING | _HERE):
+    for word in reading.free(_FILLER | LINKING | _HERE):
         word.used = True
     pieces: dict[int, list[str]] = {}
     for word in reading.words:
         if not word.used:
             pieces.setdefault(word.segment, []).append(_stem(word.read, KIND_WORDS) or word.read)
     for piece in pieces.values():  # "restaurant and" once "gulshan" was taken out
-        while piece and piece[-1] in _JOINING:
+        while piece and piece[-1] in JOINING:
             piece.pop()
-        while piece and piece[0] in _JOINING:
+        while piece and piece[0] in JOINING:
             piece.pop(0)
     left = ", ".join(" ".join(p) for p in pieces.values() if p)
     if not left:
@@ -326,9 +257,16 @@ def _read_kind(reading: _Reading) -> None:
         reading.found(IntentPart.NAME, f"“{left}”", left)
 
 
+def _read_leave_out(reading: Reading) -> None:
+    read_leave_out(reading, _CUES | KIND_WORDS | _AREA_WORDS)
+
+
 def understand_search(line: str) -> SearchIntent:
     """Read ``line``. An empty or unreadable line asks for nothing."""
-    reading = _Reading(line)
-    for reader in (_read_contacts, _read_order, _read_areas, _read_kind):
+    reading = Reading(line)
+    readers = (read_rating, read_reviews, read_mobile, read_social, _read_contacts, _read_order)
+    for reader in (*readers, _read_areas, _read_leave_out, _read_kind):
         reader(reading)
-    return reading.intent()
+    return SearchIntent.model_validate(
+        {**reading.fields, "understood": reading.sorted_understood(), "ignored": reading.ignored}
+    )

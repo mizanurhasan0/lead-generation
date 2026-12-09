@@ -188,3 +188,7 @@ def knows_kind(phrase: str) -> bool:
 def spell_kind(phrase: str) -> str:
     """``phrase`` as understood, misspellings corrected: "sofware firm" is "software firm"."""
     return " ".join(_corrected(word) for word in _words(phrase))
+
+
+KIND_PHRASES: Final = tuple(sorted({" ".join(alias) for alias in _ALIASES}))
+"""Every kind of business as people type it, for suggestions while typing."""

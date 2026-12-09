@@ -247,3 +247,14 @@ async def test_an_osm_place_with_an_extra_contact_stays_listed(
         osm("osm:node/1", "Blue Cafe", phone="01912345678", email="cafe@blue.example"),
     )
     assert {r.key for r in rows} == {"ov", "osm:node/1"}
+
+
+async def test_a_google_lead_names_the_open_source_it_matches(
+    db: Database, clock: FakeClock
+) -> None:
+    await repos(db, clock).businesses.upsert(
+        located("g", name="Green Pharmacy"), None, WebsiteKind.NONE
+    )
+    rows = await board_of(db, clock, osm("osm:node/2", "Green Pharmacy"))
+    lead = google(rows)
+    assert (lead.also_in_osm, lead.also_in_overture) == (True, False)

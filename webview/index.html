@@ -14,10 +14,12 @@
       <p class="brand">LeadAtlas</p>
       <h1 class="sr">Who do you want to call today?</h1>
       <div class="search">
-        <label>
+        <label class="q">
           <span class="sr">Describe the leads you want, in English, Bangla or Banglish</span>
           <input name="q" maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search"
+            role="combobox" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false"
             placeholder="nearest software firm in Gulshan without website">
+          <ul id="suggest" class="suggest" role="listbox" aria-label="Suggestions" hidden></ul>
         </label>
         <button type="submit">Search</button>
       </div>
@@ -51,6 +53,31 @@
           <option value="yes">Has a website</option>
         </select>
       </div>
+      <div class="options">
+        <label class="toggle" title="Only leads whose phone number is a mobile">
+          <input type="checkbox" name="mobile_only"><span>Mobile number only</span></label>
+        <label class="toggle" title="Only leads with a known Facebook, Instagram or other social page">
+          <input type="checkbox" name="has_social"><span>Has a social page</span></label>
+        <select name="min_rating" aria-label="Minimum rating" title="Google Maps leads only; open data has no ratings">
+          <option value="">Rating: any</option>
+          <option value="3">3+ stars</option>
+          <option value="3.5">3.5+ stars</option>
+          <option value="4">4+ stars</option>
+          <option value="4.5">4.5+ stars</option>
+        </select>
+        <select name="min_reviews" aria-label="Minimum number of reviews" title="Google Maps leads only; open data has no reviews">
+          <option value="">Reviews: any</option>
+          <option value="10">10+ reviews</option>
+          <option value="50">50+ reviews</option>
+          <option value="100">100+ reviews</option>
+          <option value="500">500+ reviews</option>
+        </select>
+      </div>
+      <label class="leaveout">
+        <span>Leave out names</span>
+        <input name="exclude" maxlength="200" autocomplete="off" spellcheck="false"
+          placeholder="for example: KFC, Pizza Hut" title="Comma separated; any lead whose name contains one is hidden">
+      </label>
       <h2>Source and order</h2>
       <div class="options">
         <select name="source" aria-label="Data source">
@@ -68,6 +95,11 @@
       </div>
       <h2>Kind of business</h2>
       <div class="picks" id="picks" aria-label="Popular kinds of business"></div>
+      <div class="savedhead">
+        <h2>Saved searches</h2>
+        <button type="button" id="savebtn">Save this search</button>
+      </div>
+      <div class="saved" id="saved"></div>
       <h2>Try a search</h2>
       <div class="examples" id="examples" aria-label="Example searches"></div>
     </div>

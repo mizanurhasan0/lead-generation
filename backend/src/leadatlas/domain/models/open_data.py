@@ -15,6 +15,7 @@ from leadatlas.domain.models.contact import PhoneNumber
 from leadatlas.domain.models.geo import GeoPoint
 
 BOARD_PAGE_MAX = 200
+EXCLUDED_NAME_MAX = 60
 
 
 class OpenSource(StrEnum):
@@ -80,6 +81,13 @@ class LeadBoardQuery(DomainModel):
     has_email: bool = False
     has_website: bool = False
     no_website: bool = False
+    mobile_only: bool = Field(default=False, description="the phone is a mobile")
+    has_social: bool = Field(default=False, description="a social page is known")
+    min_rating: float | None = Field(default=None, ge=0.0, le=5.0, allow_inf_nan=False)
+    min_reviews: int | None = Field(default=None, ge=0, le=1_000_000)
+    exclude: tuple[str, ...] = Field(
+        default=(), max_length=5, description="names to leave out; each is part of a name"
+    )
     near_lat: float | None = Field(default=None, ge=-90.0, le=90.0, allow_inf_nan=False)
     near_lng: float | None = Field(default=None, ge=-180.0, le=180.0, allow_inf_nan=False)
     min_confidence: float = Field(
@@ -99,6 +107,23 @@ class LeadBoardQuery(DomainModel):
         if isinstance(value, str):
             return tuple(key.strip() for key in value.split(",") if key.strip())
         return value
+
+    @field_validator("exclude", mode="before")
+    @classmethod
+    def _split_names(cls, value: object) -> object:
+        """A link carries the names as one comma-separated value."""
+        if isinstance(value, str):
+            return tuple(name for name in value.split(","))
+        return value
+
+    @field_validator("exclude")
+    @classmethod
+    def _clean_names(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+        names = tuple(dict.fromkeys(" ".join(n.split()) for n in value if n.strip()))
+        if any(len(name) > EXCLUDED_NAME_MAX for name in names):
+            msg = f"a name to leave out is longer than {EXCLUDED_NAME_MAX} characters"
+            raise ValueError(msg)
+        return names
 
     @field_validator("areas")
     @classmethod
@@ -149,6 +174,7 @@ class LeadBoardRow(DomainModel):
     score: int | None = None
     confidence: float | None = None
     also_in_overture: bool = False
+    also_in_osm: bool = False
     score_reasons: tuple[str, ...] = ()
     distance_km: float | None = Field(default=None, description="from the query's reference")
 

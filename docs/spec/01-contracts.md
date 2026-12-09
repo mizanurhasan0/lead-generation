@@ -468,13 +468,18 @@ class LeadBoardQuery:  source, text, category, has_phone, has_email, has_website
                        areas: tuple[str, ...]      # up to 3 keys of dhaka_areas; any of them
                        near_lat, near_lng: float | None   # together or not at all
                        min_confidence: float = 0   # hides known values below it, never unknown
+                       mobile_only, has_social: bool       # phone is a mobile; a social page is known
+                       min_rating: float | None (0..5), min_reviews: int | None  # Google leads only
+                       exclude: tuple[str, ...]    # up to 5 names, 60 chars; part of a name hides it
                        reference -> (lat, lng) | None     # near point, else first area centre
 class LeadBoardRow:    source, key, name, contact and listing fields, score | confidence,
-                       has_own_site, also_in_overture, score_reasons
+                       has_own_site, also_in_overture, also_in_osm, score_reasons
                        distance_km: float | None  # from the query's reference
 class SearchIntent:    category, text, areas, has_website | has_phone | has_email: bool | None,
-                       near, sort, understood: tuple[Understood, ...], ignored
+                       near, sort, min_rating, min_reviews, mobile_only, has_social, exclude,
+                       understood: tuple[Understood, ...], ignored
                        # understand_search(line): one typed line, read by fixed rules, no I/O
+class Suggestion:      label, kind ("area" | "kind"), line   # suggest(line): finish the last words
 class LeadBoardPage:   rows, total, with_phone, with_email, no_website
 ```
 

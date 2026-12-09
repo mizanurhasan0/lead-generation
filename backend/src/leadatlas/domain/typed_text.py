@@ -14,7 +14,9 @@ _BANGLA_DIGITS: Final = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456
 # Zero-width space, non-joiner, joiner and BOM: keyboards insert them differently.
 _INVISIBLE: Final = dict.fromkeys(map(ord, "\u200b\u200c\u200d\ufeff"))
 _BETWEEN_WORDS: Final = re.compile(r"[\s!\"#$%&'()*+,./:;<=>?@\[\\\]^_`{|}~\-\u0964\u2014\u2013]+")
-_LETTER_DIGIT: Final = re.compile(r"(?<=[^\d\s])(?=\d)|(?<=\d)(?=[^\d\s])")
+_LETTER_DIGIT: Final = re.compile(r"(?<=[^\d\s.])(?=\d)|(?<=\d)(?=[^\d\s.])")
+_DECIMAL_POINT: Final = re.compile(r"(?<=\d)\.(?=\d)")
+_KEPT_POINT: Final = "\u2024"  # one dot leader stands in for a decimal point while splitting
 _MIN_LENGTH: Final = 4
 _SHORT: Final = 7
 _SHORT_CUTOFF: Final = 0.8
@@ -28,9 +30,12 @@ def normal(text: str) -> str:
 
 
 def words(text: str) -> tuple[str, ...]:
-    """The words of ``text`` after ``normal``; "Mirpur-10" and "mirpur10" are both two words."""
-    spaced = _LETTER_DIGIT.sub(" ", normal(text))
-    return tuple(w for w in _BETWEEN_WORDS.split(spaced) if w)
+    """The words of ``text`` after ``normal``; "Mirpur-10" and "mirpur10" are both two words.
+
+    A decimal point stays inside its number: "4.5 star" is two words, not three.
+    """
+    spaced = _DECIMAL_POINT.sub(_KEPT_POINT, _LETTER_DIGIT.sub(" ", normal(text)))
+    return tuple(w.replace(_KEPT_POINT, ".") for w in _BETWEEN_WORDS.split(spaced) if w)
 
 
 def closest(word: str, candidates: frozenset[str]) -> str | None:
